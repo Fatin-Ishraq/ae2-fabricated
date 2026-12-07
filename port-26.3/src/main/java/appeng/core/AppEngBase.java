@@ -28,6 +28,7 @@ import org.slf4j.LoggerFactory;
 import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
 import net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
+import net.fabricmc.fabric.api.event.player.PlayerPickItemEvents;
 import net.fabricmc.fabric.api.event.player.UseBlockCallback;
 import net.fabricmc.fabric.api.event.registry.FabricRegistryBuilder;
 import net.fabricmc.fabric.api.event.registry.RegistryAttribute;
@@ -175,6 +176,14 @@ public abstract class AppEngBase implements AppEng {
 
         UseBlockCallback.EVENT.register(WrenchHook::onPlayerUseBlock);
         UseBlockCallback.EVENT.register(ToolItemHook::onPlayerUseBlock);
+        // FABRIC: player-aware pick block (cable bus parts and facades), replaces NeoForge's
+        // IBlockExtension#getCloneItemStack
+        PlayerPickItemEvents.BLOCK.register((player, pos, state, includeData) -> {
+            if (state.getBlock() instanceof appeng.hooks.ICustomPickBlock customPickBlock) {
+                return customPickBlock.getCloneItemStack(player.level(), pos, state, includeData, player);
+            }
+            return null;
+        });
 
         HotkeyActions.init();
 
