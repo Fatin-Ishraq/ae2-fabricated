@@ -218,7 +218,7 @@ not merged blindly; Fabric changes were ported by hand where needed (P2P transac
 |---|---|---|---|---|
 | `port-26.2/` | tag `v26.2.1-alpha` | `ab5c88d17586c071a80991b45b3d7834f4aad189` | 26.2 | 0.161.0+26.2 |
 | `port-26.1.2/` | branch `26.1` (`v26.1.13-beta` + 1 commit) | `4ba637f531d9ecdc064a54a26075cebdf1589a78` | 26.1.2 | 0.155.3+26.1.2 |
-| `port-26.3/` | tag `v26.3.1-alpha` | `de2b845e9d1e5ac137e05018e5fa1dbd9e58d427` | 26.3 | 0.163.0+26.3 |
+| `port-26.3/` | tag `v26.3.1-alpha` | `de2b845e9d1e5ac137e05018e5fa1dbd9e58d427` | 26.3 | 0.166.2+26.3 (Loader 0.20.1) |
 
 Shared toolchain:
 
@@ -309,6 +309,11 @@ EMI is compiled against its 1.21.1 API jar, as upstream does.
     GUIs.
   - The screenshots were checked by eye. Everything rendered correctly, and the terminal listed the inserted items
     and fluids.
+
+- 26.3 compatibility checks (opt-in, not part of the default build):
+  - `./gradlew runServer -PwithTechReborn` starts the dev server with Tech Reborn and RebornCore (issue #5).
+  - `./gradlew runClientGameTest -PplaytestStorageOnly` runs only the storage cell / ME terminal check of the
+    client playtest, in singleplayer and on a dedicated server.
 
 ### Not included (see `port-26.*/excluded-sources.txt`)
 
