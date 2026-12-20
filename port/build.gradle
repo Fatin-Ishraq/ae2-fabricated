@@ -42,6 +42,12 @@ repositories {
         }
     }
     maven {
+        // FABRIC: Cardinal Components API, needed to compile against Trinkets
+        name = 'Ladysnake'
+        url = 'https://maven.ladysnake.org/releases'
+        content { includeGroup 'org.ladysnake.cardinal-components-api' }
+    }
+    maven {
         name = 'Modrinth'
         url = 'https://api.modrinth.com/maven'
         content { includeGroup 'maven.modrinth' }
@@ -147,6 +153,11 @@ dependencies {
         exclude group: 'net.fabricmc.fabric-api'
     }
     modCompileOnly("maven.modrinth:jade:${project.jade_version}")
+
+    // FABRIC: Trinkets (optional) replaces upstream's Curios accessory slots
+    modCompileOnly("maven.modrinth:trinkets:${project.trinkets_version}") { transitive = false }
+    modCompileOnly("org.ladysnake.cardinal-components-api:cardinal-components-base:${project.cca_version}") { transitive = false }
+    modCompileOnly("org.ladysnake.cardinal-components-api:cardinal-components-entity:${project.cca_version}") { transitive = false }
 
     include(modApi("teamreborn:energy:${project.tr_energy_version}")) {
         exclude group: 'net.fabricmc.fabric-api'

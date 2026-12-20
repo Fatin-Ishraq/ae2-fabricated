@@ -168,8 +168,10 @@ not merged blindly; Fabric changes were ported by hand where needed (P2P transac
 - **Guidebook** (`client/guidebook`, `siteexport`): GuideME is NeoForge-only. Decision (user): ship without the
   guide. The guide item and GUI help buttons show "not available in this port".
 - **The One Probe** integration: TOP has no Fabric 1.21.1 version. Jade and WTHIT are supported instead.
-- **Curios**: NeoForge-only. Decision (user): no accessory-mod integration for now. `CuriosItemLocator` and
-  `CuriosHotkeyAction` are inert; items work from the normal inventory.
+- **Curios**: NeoForge-only. Replaced by Trinkets (optional, compile-only): `integration.modules.trinkets` lists the
+  accessory slots, and `CuriosItemLocator`, `CuriosHotkeyAction` and `SearchInventoryEvent` use them (class names kept
+  to keep the diff small). `data/trinkets` enables `legs/belt` for players and tags upstream's curio items for
+  `legs/belt` and `legs/pouch` (the pouch slot comes from other mods, such as Scout).
 - **Data generators** (`datagen`): not ported to Fabric datagen. The port uses upstream's committed datagen output
   (`src/generated`), converted with `tools/convert_resources.py`. On a version bump, copy upstream's
   `src/generated` and re-run the converter. Porting the NeoForge model/blockstate builders would need a
