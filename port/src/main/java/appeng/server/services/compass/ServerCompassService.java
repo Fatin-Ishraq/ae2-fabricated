@@ -179,13 +179,15 @@ public final class ServerCompassService {
         return null;
     }
 
+    /**
+     * Called from world generation (meteorite placement), possibly on a worldgen thread, and from spatial IO.
+     */
     public static void updateArea(ServerLevel level, ChunkAccess chunk) {
-        var compassRegion = CompassRegion.get(level, chunk.getPos());
-
-        for (var i = 0; i < level.getSectionsCount(); i++) {
-            updateArea(compassRegion, chunk, i);
+        var hasTarget = new boolean[level.getSectionsCount()];
+        for (var i = 0; i < hasTarget.length; i++) {
+            hasTarget[i] = hasMysteriousCube(chunk, i);
         }
-        invalidateCache(level);
+        storeTargets(level, chunk.getPos(), 0, hasTarget);
     }
 
     /**
@@ -193,19 +195,35 @@ public final class ServerCompassService {
      */
     public static void notifyBlockChange(ServerLevel level, BlockPos pos) {
         ChunkAccess chunk = level.getChunk(pos);
-        var compassRegion = CompassRegion.get(level, chunk.getPos());
-        updateArea(compassRegion, chunk, level.getSectionIndex(pos.getY()));
-        invalidateCache(level);
+        var sectionIndex = level.getSectionIndex(pos.getY());
+        storeTargets(level, chunk.getPos(), sectionIndex, new boolean[] { hasMysteriousCube(chunk, sectionIndex) });
     }
 
-    private static void updateArea(CompassRegion compassRegion, ChunkAccess chunk, int sectionIndex) {
-        int cx = chunk.getPos().x;
-        int cz = chunk.getPos().z;
+    /**
+     * The chunk is scanned on the calling thread, but the compass regions are saved data in the level's
+     * DimensionDataStorage, which is not thread-safe. World generation places meteorites on worldgen threads (several
+     * at once, more so with mods like C2ME), so the regions are only changed on the server thread.
+     */
+    private static void storeTargets(ServerLevel level, ChunkPos chunkPos, int firstSection, boolean[] hasTarget) {
+        Runnable store = () -> {
+            var compassRegion = CompassRegion.get(level, chunkPos);
+            for (var i = 0; i < hasTarget.length; i++) {
+                compassRegion.setHasCompassTarget(chunkPos.x, chunkPos.z, firstSection + i, hasTarget[i]);
+            }
+            invalidateCache(level);
+        };
+        var server = level.getServer();
+        if (server == null || server.isSameThread()) {
+            store.run();
+        } else {
+            server.execute(store);
+        }
+    }
 
+    private static boolean hasMysteriousCube(ChunkAccess chunk, int sectionIndex) {
         var section = chunk.getSections()[sectionIndex];
         if (section.hasOnlyAir()) {
-            compassRegion.setHasCompassTarget(cx, cz, sectionIndex, false);
-            return;
+            return false;
         }
 
         // Count how many skystone blocks there are
@@ -216,7 +234,7 @@ public final class ServerCompassService {
                 blockCount.getAndIncrement();
             }
         });
-        compassRegion.setHasCompassTarget(cx, cz, sectionIndex, blockCount.get() > 0);
+        return blockCount.get() > 0;
     }
 
     private static int dist(int ax, int az, int bx, int bz) {
