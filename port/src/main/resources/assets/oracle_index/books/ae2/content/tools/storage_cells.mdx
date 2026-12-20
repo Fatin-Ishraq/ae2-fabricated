@@ -1,0 +1,525 @@
+---
+title: Storage Cells
+id:
+  - ae2:item_cell_housing
+  - ae2:fluid_cell_housing
+  - ae2:cell_component_1k
+  - ae2:cell_component_4k
+  - ae2:cell_component_16k
+  - ae2:cell_component_64k
+  - ae2:cell_component_256k
+  - ae2:item_storage_cell_1k
+  - ae2:item_storage_cell_4k
+  - ae2:item_storage_cell_16k
+  - ae2:item_storage_cell_64k
+  - ae2:item_storage_cell_256k
+  - ae2:fluid_storage_cell_1k
+  - ae2:fluid_storage_cell_4k
+  - ae2:fluid_storage_cell_16k
+  - ae2:fluid_storage_cell_64k
+  - ae2:fluid_storage_cell_256k
+icon: ae2:item_storage_cell_1k
+---
+
+![1k ME Item Storage Cell](@ae2:item_storage_cell_1k){width=64}
+
+    ![4k ME Item Storage Cell](@ae2:item_storage_cell_4k){width=64}
+
+    ![16k ME Item Storage Cell](@ae2:item_storage_cell_16k){width=64}
+
+    ![64k ME Item Storage Cell](@ae2:item_storage_cell_64k){width=64}
+
+    ![256k ME Item Storage Cell](@ae2:item_storage_cell_256k){width=64}
+  
+
+  
+
+    ![1k ME Fluid Storage Cell](@ae2:fluid_storage_cell_1k){width=64}
+
+    ![4k ME Fluid Storage Cell](@ae2:fluid_storage_cell_4k){width=64}
+
+    ![16k ME Fluid Storage Cell](@ae2:fluid_storage_cell_16k){width=64}
+
+    ![64k ME Fluid Storage Cell](@ae2:fluid_storage_cell_64k){width=64}
+
+    ![256k ME Fluid Storage Cell](@ae2:fluid_storage_cell_256k){width=64}
+  
+
+Storage Cells are one of the primary methods of storage in Applied Energistics. They go in [ME Drive](@ae2:drive)s
+or [ME Chest](@ae2:chest)s.
+
+See [Bytes and Types]($ae2-mechanics/bytes-and-types) for an explanation of their capacities in bytes and types.
+
+Storage components can be removed from the housing if the cell is empty by shift-right clicking with the cell in your hand.
+
+    
+
+**Cell upgrade** (crafting grid): [1k ME Item Storage Cell](@ae2:item_storage_cell_1k) + [4k ME Storage Component](@ae2:cell_component_4k) → [4k ME Item Storage Cell](@ae2:item_storage_cell_4k), and you get [1k ME Storage Component](@ae2:cell_component_1k) back
+
+    You can upgrade storage cells to higher tiers by combining them with higher-tier storage components in a crafting grid. Their content will be retained, and the lower-tier component is  returned.
+
+## Storage Capacity with Varying Type Count
+
+The [upfront cost of types]($ae2-mechanics/bytes-and-types) is such that a cell holding 1 type can hold 2x as much as a cell with all 63 types in use.
+
+| Cell                                     | Total Capacity of Cell With 1 Type In Use | Total Capacity of Cell With 63 Types In Use |
+| ---------------------------------------- | ----------------------------------------: | ------------------------------------------: |
+| [1k ME Item Storage Cell](@ae2:item_storage_cell_1k)   |                                     8,128 |                                       4,160 |
+| [4k ME Item Storage Cell](@ae2:item_storage_cell_4k)   |                                    32,512 |                                      16,640 |
+| [16k ME Item Storage Cell](@ae2:item_storage_cell_16k)  |                                   130,048 |                                      66,560 |
+| [64k ME Item Storage Cell](@ae2:item_storage_cell_64k)  |                                   520,192 |                                     266,240 |
+| [256k ME Item Storage Cell](@ae2:item_storage_cell_256k) |                                 2,080,768 |                                   1,064,960 |
+
+## Partitioning
+
+Cells can be filtered to only accept certain items, similar to how [ME Storage Bus](@ae2:storage_bus)ses can be filtered. This is
+done in a [Cell Workbench](@ae2:cell_workbench).
+
+Items can be dragged into the slots from JEI/REI even if you don't actually have any of that item.
+
+## Upgrades
+
+Storage cells support the following [upgrades](@ae2:basic_card), inserted via a [Cell Workbench](@ae2:cell_workbench):
+
+*   [Fuzzy Card](@ae2:fuzzy_card) (not available on fluid cells) lets the cell be partitioned by damage level and/or ignore item NBT
+*   [Inverter Card](@ae2:inverter_card) switches the filter from a whitelist to a blacklist
+*   [Equal Distribution Card](@ae2:equal_distribution_card) allocates the same amount of cell byte space to each type, so one type cannot fill up the entire cell
+*   [Overflow Destruction Card](@ae2:void_card) voids items inserted if the cell is full (or that specific type's allocated space in the
+    case of an equal distribution card), useful for stopping farms from backing up. Be careful to partition this!
+*   Portable cells can accept [Energy Card](@ae2:energy_card) in order to increase their battery capacity
+
+## Coloring
+
+Portable item and fluid cells can be colored similar to leather armor, by crafting them together with dyes.
+
+# Housings
+
+Cells can be made with a storage component and a housing or with the housing recipe around a storage component:
+
+  
+
+<CraftingRecipe
+    slots={[
+        'ae2:quartz_glass', 'minecraft:redstone', 'ae2:quartz_glass',
+        'minecraft:redstone', 'ae2:cell_component_1k', 'minecraft:redstone',
+        'minecraft:iron_ingot', 'minecraft:copper_ingot', 'minecraft:iron_ingot'
+    ]}
+    result="ae2:item_storage_cell_1k"
+    count={1}
+/>
+
+  
+
+<CraftingRecipe
+    slots={[
+        'ae2:item_cell_housing', 'ae2:cell_component_1k', '',
+        '', '', '',
+        '', '', ''
+    ]}
+    result="ae2:item_storage_cell_1k"
+    count={1}
+/>
+
+Housings by themselves are crafted like so:
+
+  
+
+<CraftingRecipe
+    slots={[
+        'ae2:quartz_glass', 'minecraft:redstone', 'ae2:quartz_glass',
+        'minecraft:redstone', '', 'minecraft:redstone',
+        'minecraft:iron_ingot', 'minecraft:copper_ingot', 'minecraft:iron_ingot'
+    ]}
+    result="ae2:item_cell_housing"
+    count={1}
+/>
+
+  
+
+<CraftingRecipe
+    slots={[
+        'ae2:quartz_glass', 'minecraft:redstone', 'ae2:quartz_glass',
+        'minecraft:redstone', '', 'minecraft:redstone',
+        'minecraft:copper_ingot', 'minecraft:copper_ingot', 'minecraft:copper_ingot'
+    ]}
+    result="ae2:fluid_cell_housing"
+    count={1}
+/>
+
+# Storage Components
+
+Storage Components are the core of all AE2 cells, determining the capacity of the cells. Each tier increases the capacity
+by 4x and costs 3 of the previous tier.
+
+  
+
+    
+
+<CraftingRecipe
+    slots={[
+        'minecraft:redstone', 'ae2:certus_quartz_crystal', 'minecraft:redstone',
+        'ae2:certus_quartz_crystal', 'ae2:logic_processor', 'ae2:certus_quartz_crystal',
+        'minecraft:redstone', 'ae2:certus_quartz_crystal', 'minecraft:redstone'
+    ]}
+    result="ae2:cell_component_1k"
+    count={1}
+/>
+
+    
+
+<CraftingRecipe
+    slots={[
+        'minecraft:redstone', 'ae2:calculation_processor', 'minecraft:redstone',
+        'ae2:cell_component_1k', 'ae2:quartz_glass', 'ae2:cell_component_1k',
+        'minecraft:redstone', 'ae2:cell_component_1k', 'minecraft:redstone'
+    ]}
+    result="ae2:cell_component_4k"
+    count={1}
+/>
+
+    
+
+<CraftingRecipe
+    slots={[
+        'minecraft:glowstone_dust', 'ae2:calculation_processor', 'minecraft:glowstone_dust',
+        'ae2:cell_component_4k', 'ae2:quartz_glass', 'ae2:cell_component_4k',
+        'minecraft:glowstone_dust', 'ae2:cell_component_4k', 'minecraft:glowstone_dust'
+    ]}
+    result="ae2:cell_component_16k"
+    count={1}
+/>
+
+  
+
+  
+
+    
+
+<CraftingRecipe
+    slots={[
+        'minecraft:glowstone_dust', 'ae2:calculation_processor', 'minecraft:glowstone_dust',
+        'ae2:cell_component_16k', 'ae2:quartz_glass', 'ae2:cell_component_16k',
+        'minecraft:glowstone_dust', 'ae2:cell_component_16k', 'minecraft:glowstone_dust'
+    ]}
+    result="ae2:cell_component_64k"
+    count={1}
+/>
+
+    
+
+<CraftingRecipe
+    slots={[
+        'ae2:sky_dust', 'ae2:calculation_processor', 'ae2:sky_dust',
+        'ae2:cell_component_64k', 'ae2:quartz_glass', 'ae2:cell_component_64k',
+        'ae2:sky_dust', 'ae2:cell_component_64k', 'ae2:sky_dust'
+    ]}
+    result="ae2:cell_component_256k"
+    count={1}
+/>
+
+  
+
+# Item Storage Cells
+
+Item storage cells can hold up to 63 distinct types of items, and are available in all the standard capacities.
+
+  
+
+    
+
+<CraftingRecipe
+    slots={[
+        'ae2:item_cell_housing', 'ae2:cell_component_1k', '',
+        '', '', '',
+        '', '', ''
+    ]}
+    result="ae2:item_storage_cell_1k"
+    count={1}
+/>
+
+    
+
+<CraftingRecipe
+    slots={[
+        'ae2:item_cell_housing', 'ae2:cell_component_4k', '',
+        '', '', '',
+        '', '', ''
+    ]}
+    result="ae2:item_storage_cell_4k"
+    count={1}
+/>
+
+    
+
+<CraftingRecipe
+    slots={[
+        'ae2:cell_component_16k', 'ae2:item_cell_housing', '',
+        '', '', '',
+        '', '', ''
+    ]}
+    result="ae2:item_storage_cell_16k"
+    count={1}
+/>
+
+  
+
+  
+
+    
+
+<CraftingRecipe
+    slots={[
+        'ae2:item_cell_housing', 'ae2:cell_component_64k', '',
+        '', '', '',
+        '', '', ''
+    ]}
+    result="ae2:item_storage_cell_64k"
+    count={1}
+/>
+
+    
+
+<CraftingRecipe
+    slots={[
+        'ae2:item_cell_housing', 'ae2:cell_component_256k', '',
+        '', '', '',
+        '', '', ''
+    ]}
+    result="ae2:item_storage_cell_256k"
+    count={1}
+/>
+
+  
+
+## Portable Item Storage
+
+These act as a tiny [ME Chest](@ae2:chest) in your pocket, or like a form of backpack. They can be charged in a [Charger](@ae2:charger)
+
+Unlike standard storage cells, these actually *reduce* in type capacity as their byte capacity increases, and have half the
+total byte capacity.
+
+In addition to the upgrade cards all cells can receive, these also accept [Energy Card](@ae2:energy_card)s to upgrade their internal batteries.
+
+  
+
+    
+
+<CraftingRecipe
+    slots={[
+        'ae2:chest', 'ae2:cell_component_1k', 'ae2:energy_cell',
+        'ae2:item_cell_housing', '', '',
+        '', '', ''
+    ]}
+    result="ae2:portable_item_cell_1k"
+    count={1}
+/>
+
+    
+
+<CraftingRecipe
+    slots={[
+        'ae2:chest', 'ae2:cell_component_4k', 'ae2:energy_cell',
+        'ae2:item_cell_housing', '', '',
+        '', '', ''
+    ]}
+    result="ae2:portable_item_cell_4k"
+    count={1}
+/>
+
+    
+
+<CraftingRecipe
+    slots={[
+        'ae2:chest', 'ae2:cell_component_16k', 'ae2:energy_cell',
+        'ae2:item_cell_housing', '', '',
+        '', '', ''
+    ]}
+    result="ae2:portable_item_cell_16k"
+    count={1}
+/>
+
+  
+
+  
+
+    
+
+<CraftingRecipe
+    slots={[
+        'ae2:chest', 'ae2:cell_component_64k', 'ae2:energy_cell',
+        'ae2:item_cell_housing', '', '',
+        '', '', ''
+    ]}
+    result="ae2:portable_item_cell_64k"
+    count={1}
+/>
+
+    
+
+<CraftingRecipe
+    slots={[
+        'ae2:chest', 'ae2:cell_component_256k', 'ae2:energy_cell',
+        'ae2:item_cell_housing', '', '',
+        '', '', ''
+    ]}
+    result="ae2:portable_item_cell_256k"
+    count={1}
+/>
+
+  
+
+# Fluid Storage Cells
+
+Fluid storage cells can hold up to 5 distinct types of fluids, and are available in all the standard capacities.
+
+  
+
+    
+
+<CraftingRecipe
+    slots={[
+        'ae2:fluid_cell_housing', 'ae2:cell_component_1k', '',
+        '', '', '',
+        '', '', ''
+    ]}
+    result="ae2:fluid_storage_cell_1k"
+    count={1}
+/>
+
+    
+
+<CraftingRecipe
+    slots={[
+        'ae2:fluid_cell_housing', 'ae2:cell_component_4k', '',
+        '', '', '',
+        '', '', ''
+    ]}
+    result="ae2:fluid_storage_cell_4k"
+    count={1}
+/>
+
+    
+
+<CraftingRecipe
+    slots={[
+        'ae2:fluid_cell_housing', 'ae2:cell_component_16k', '',
+        '', '', '',
+        '', '', ''
+    ]}
+    result="ae2:fluid_storage_cell_16k"
+    count={1}
+/>
+
+  
+
+  
+
+    
+
+<CraftingRecipe
+    slots={[
+        'ae2:fluid_cell_housing', 'ae2:cell_component_64k', '',
+        '', '', '',
+        '', '', ''
+    ]}
+    result="ae2:fluid_storage_cell_64k"
+    count={1}
+/>
+
+    
+
+<CraftingRecipe
+    slots={[
+        'ae2:fluid_cell_housing', 'ae2:cell_component_256k', '',
+        '', '', '',
+        '', '', ''
+    ]}
+    result="ae2:fluid_storage_cell_256k"
+    count={1}
+/>
+
+  
+
+## Portable Fluid Storage
+
+These act as a tiny [ME Chest](@ae2:chest) in your pocket, or like a form of backpack. They can be charged in a [Charger](@ae2:charger)
+
+Unlike standard storage cells, these actually *reduce* in type capacity as their byte capacity increases, and have half the
+total byte capacity.
+
+In addition to the upgrade cards all cells can receive, these also accept [Energy Card](@ae2:energy_card)s to upgrade their internal batteries.
+
+  
+
+    
+
+<CraftingRecipe
+    slots={[
+        'ae2:chest', 'ae2:cell_component_1k', 'ae2:energy_cell',
+        'ae2:fluid_cell_housing', '', '',
+        '', '', ''
+    ]}
+    result="ae2:portable_fluid_cell_1k"
+    count={1}
+/>
+
+    
+
+<CraftingRecipe
+    slots={[
+        'ae2:chest', 'ae2:cell_component_4k', 'ae2:energy_cell',
+        'ae2:fluid_cell_housing', '', '',
+        '', '', ''
+    ]}
+    result="ae2:portable_fluid_cell_4k"
+    count={1}
+/>
+
+    
+
+<CraftingRecipe
+    slots={[
+        'ae2:chest', 'ae2:cell_component_16k', 'ae2:energy_cell',
+        'ae2:fluid_cell_housing', '', '',
+        '', '', ''
+    ]}
+    result="ae2:portable_fluid_cell_16k"
+    count={1}
+/>
+
+  
+
+  
+
+    
+
+<CraftingRecipe
+    slots={[
+        'ae2:chest', 'ae2:cell_component_64k', 'ae2:energy_cell',
+        'ae2:fluid_cell_housing', '', '',
+        '', '', ''
+    ]}
+    result="ae2:portable_fluid_cell_64k"
+    count={1}
+/>
+
+    
+
+<CraftingRecipe
+    slots={[
+        'ae2:chest', 'ae2:cell_component_256k', 'ae2:energy_cell',
+        'ae2:fluid_cell_housing', '', '',
+        '', '', ''
+    ]}
+    result="ae2:portable_fluid_cell_256k"
+    count={1}
+/>
+
+  
+
+# Creative Storage Cell
+
+  ![Creative ME Storage Cell](@ae2:creative_storage_cell){width=32}
+
+Creative cells **do not provide infinite storage**. Instead, they act as infinite sources and sinks of whatever
+item or fluid you [partition](@ae2:cell_workbench) them to.

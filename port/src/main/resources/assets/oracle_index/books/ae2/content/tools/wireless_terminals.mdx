@@ -1,0 +1,80 @@
+---
+title: Wireless Terminals
+id:
+  - ae2:wireless_terminal
+  - ae2:wireless_crafting_terminal
+icon: ae2:wireless_crafting_terminal
+---
+
+![Wireless Terminal](@ae2:wireless_terminal){width=64}
+
+  ![Wireless Crafting Terminal](@ae2:wireless_crafting_terminal){width=64}
+
+Wireless terminals are portable versions of the regular wired [terminals](@ae2:terminal). They have the exact same UIs as their
+wired counterparts, except instead of slots for [View Cell](@ae2:view_cell)s, they have slots for [upgrade cards](@ae2:basic_card)
+
+In order to pair them with a network, insert the terminal in the top-right slot of a [ME Wireless Access Point](@ae2:wireless_access_point)
+connected to that network. (The slot with a picture of a wireless terminal on it and an arrow below it)
+
+They must be within range of a [ME Wireless Access Point](@ae2:wireless_access_point) to function.
+
+Their energy can be recharged in a [Charger](@ae2:charger).
+
+# Wireless Terminal
+
+![Wireless Terminal](@ae2:wireless_terminal){width=64}
+
+Your basic terminal, now portable! View and access the contents of your [network's storage]($ae2-mechanics/import-export-storage)
+and request things from your [autocrafting]($ae2-mechanics/autocrafting) setup from anywhere within the range of a
+[ME Wireless Access Point](@ae2:wireless_access_point).
+
+## The UI
+
+See [terminals](@ae2:terminal)
+
+## Upgrades
+
+The Wireless Terminal supports the following [upgrades](@ae2:basic_card):
+
+*   [Energy Card](@ae2:energy_card) in order to increase the battery capacity
+
+## Recipe
+
+<CraftingRecipe
+    slots={[
+        'ae2:wireless_receiver', '', '',
+        'ae2:terminal', '', '',
+        'ae2:dense_energy_cell', '', ''
+    ]}
+    result="ae2:wireless_terminal"
+    count={1}
+/>
+
+# Wireless Crafting Terminal
+
+![Wireless Crafting Terminal](@ae2:wireless_crafting_terminal){width=64}
+
+The Wireless Crafting Terminal is similar to a regular wireless terminal, with all the same settings and sections, but with an added crafting grid that will be automatically
+refilled from [network storage]($ae2-mechanics/import-export-storage). Be careful when shift-clicking the output!
+
+## The UI
+
+See [terminals](@ae2:terminal)
+
+## Upgrades
+
+The Wireless Crafting Terminal supports the following [upgrades](@ae2:basic_card):
+
+*   [Energy Card](@ae2:energy_card) in order to increase the battery capacity
+
+## Recipe
+
+<CraftingRecipe
+    slots={[
+        'ae2:wireless_receiver', '', '',
+        'ae2:crafting_terminal', '', '',
+        'ae2:dense_energy_cell', '', ''
+    ]}
+    result="ae2:wireless_crafting_terminal"
+    count={1}
+/>

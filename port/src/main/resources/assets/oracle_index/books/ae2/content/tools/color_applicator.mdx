@@ -1,0 +1,38 @@
+---
+title: Color Applicator
+id: ae2:color_applicator
+icon: ae2:color_applicator
+---
+
+![Color Applicator](@ae2:color_applicator){width=64}
+
+The color applicator is used to paint colorable blocks like [cables](@ae2:white_glass_cable), wool, terracotta, glass, and concrete. It uses
+[paintballs](@ae2:white_paint_ball) or dyes, and snowballs can be used in order to clean color off of cables and paintball splotches off of blocks.
+
+Its energy can be recharged in a [Charger](@ae2:charger).
+
+Color applicators act like [storage cells](@ae2:item_cell_housing), and their paint storage can most easily be filled by sticking
+the applicator in the storage cell slot in a [ME Chest](@ae2:chest)
+
+Right-click a target to apply the selected color. To change colors, use your scroll wheel while hold shift, or right-click without a target.
+
+## Upgrades
+
+Color Applicators support the following [upgrades](@ae2:basic_card), inserted via a [Cell Workbench](@ae2:cell_workbench):
+
+*   [Equal Distribution Card](@ae2:equal_distribution_card) allocates the same amount of cell byte space to each type, so one type cannot fill up the entire cell
+*   [Overflow Destruction Card](@ae2:void_card) voids items inserted if the cell is full (or that specific type's allocated space in the
+    case of an equal distribution card). Be careful to partition this!
+*   [Energy Card](@ae2:energy_card) in order to increase their battery capacity
+
+## Recipe
+
+<CraftingRecipe
+    slots={[
+        'ae2:formation_core', 'minecraft:iron_ingot', '',
+        'minecraft:iron_ingot', 'ae2:cell_component_4k', '',
+        '', '', 'ae2:energy_cell'
+    ]}
+    result="ae2:color_applicator"
+    count={1}
+/>

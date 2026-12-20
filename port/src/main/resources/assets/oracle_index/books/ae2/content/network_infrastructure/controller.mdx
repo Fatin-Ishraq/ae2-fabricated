@@ -1,0 +1,47 @@
+---
+title: Controller
+id: ae2:controller
+icon: ae2:controller
+---
+
+![](ae2:renders/items-blocks-machines_controller_blockimage1.png){width=114}
+
+The controller is the routing hub of a [ME Network]($ae2-mechanics/me-network-connections).
+Without it, a network is "ad-hoc" and can only have a max of 8 channel-using [devices]($ae2-mechanics/devices) total.
+
+It is not possible to have 2 controllers in one [ME Network]($ae2-mechanics/me-network-connections).
+
+The controller provides 32 [Channels]($ae2-mechanics/channels) per face.
+
+The controller requires 6 AE/t per controller block to
+function. Each controller block can store 8000 AE, so larger networks might require additional
+energy storage. See [energy]($ae2-mechanics/energy) for details.
+
+Multiblock Controllers can be built in a fairly free form.
+
+![](ae2:renders/items-blocks-machines_controller_scene2.png){width=316}
+
+However, there are a few rules that must be followed:
+
+1.  All controller blocks on a [ME Network]($ae2-mechanics/me-network-connections) must be connected; else the blocks will turn red.
+2.  The size of the controller must be within 7x7x7; else it will turn red.
+3.  A controller can have 2 adjacent blocks in at most 1 axis; if a block violates this rule, it will disable and turn red.
+
+![](ae2:renders/items-blocks-machines_controller_scene3.png){width=276}
+
+As long as all rules are followed and powered, the controller should glow and
+cycle colors.
+
+You can right-click on a controller to get the same GUI as a [Network Tool](@ae2:network_tool)
+
+## Recipe
+
+<CraftingRecipe
+    slots={[
+        'ae2:smooth_sky_stone_block', 'ae2:fluix_crystal', 'ae2:smooth_sky_stone_block',
+        'ae2:fluix_crystal', 'ae2:engineering_processor', 'ae2:fluix_crystal',
+        'ae2:smooth_sky_stone_block', 'ae2:fluix_crystal', 'ae2:smooth_sky_stone_block'
+    ]}
+    result="ae2:controller"
+    count={1}
+/>

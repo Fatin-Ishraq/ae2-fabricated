@@ -1,0 +1,45 @@
+---
+title: Cell Dumper or Filler
+icon: ae2:io_port
+---
+
+One might ask "How do I quickly empty a cell into a chest or drawer array or backpack, or, inversely, fill a cell from the same?"
+
+The answer is use of an [ME IO Port](@ae2:io_port) and some subnetting to restrict where it can put the items, or pull items from.
+
+![](ae2:renders/example-setups_cell-dumper-filler_scene1.png){width=192}
+
+- (1) IO Port: Can be set to either "Transfer data to Network" or "Transfer data to Storage Cell" using the arrow button in the middle of the GUI. Has 3 Acceleration Cards.
+
+![Acceleration Card](@ae2:speed_card){width=32}
+
+- (2) Storage Bus: In its default configuration.
+- Place whatever you want to fill or empty here.
+- Quartz Fiber: Only needed if the energy source is another network.
+- To some energy source, like another network, or an energy acceptor.
+
+## Configurations
+
+* The [ME IO Port](@ae2:io_port) (1) can be set to either "Transfer data to Network" or "Transfer data to Storage Cell" using the arrow button
+  in the middle of the GUI. It has 3 acceleration cards for maximum speed.
+* The [ME Storage Bus](@ae2:storage_bus) (2) is in its default configuration.
+
+## How It Works
+
+### In "Transfer To Network" Mode
+
+1. The [ME IO Port](@ae2:io_port) attempts to dump the contents of the inserted [storage cell](@ae2:item_cell_housing).
+    into [network storage]($ae2-mechanics/import-export-storage).
+2. The only storage on the subnet is the [ME Storage Bus](@ae2:storage_bus), which stores the items or fluids or etc. in whatever
+    you put in front of it.
+* The [Energy Cell](@ae2:energy_cell) provides a large enough buffer of [energy]($ae2-mechanics/energy) that the network does
+    not run out from the power draw of transferring so many items per gametick.
+
+### In "Transfer To Storage Cell" Mode
+
+1. The [ME IO Port](@ae2:io_port) attempts to dump the contents of the [network's storage]($ae2-mechanics/import-export-storage)
+   into the inserted [storage cell](@ae2:item_cell_housing).
+2. The only storage on the subnet is the [ME Storage Bus](@ae2:storage_bus), which pulls the items or fluids or etc. out of whatever
+   you put in front of it.
+* The [Energy Cell](@ae2:energy_cell) provides a large enough buffer of [energy]($ae2-mechanics/energy) that the network does
+  not run out from the power draw of transferring so many items per gametick.

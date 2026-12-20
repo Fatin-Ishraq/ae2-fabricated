@@ -1,0 +1,59 @@
+---
+title: Bucket Emptier
+icon: minecraft:bucket
+---
+
+Also see [Bucket Filler]($example-setups/bucket-filler).
+
+Note that since this uses a [ME Pattern Provider](@ae2:pattern_provider), it is meant to integrate into your [autocrafting]($ae2-mechanics/autocrafting)
+setup.
+
+Sometimes, life is inconvenient and you need the fluid itself but you can only make the fluid in a bucket. Sometimes a machine might do this for you
+(like the Fluid Transposer from Thermal Expansion), but you might not always have a mod that does it conveniently for you. Luckily
+vanilla Minecraft has a slightly-less-convenient way, the **Dispenser**.
+
+![](ae2:renders/example-setups_bucket-emptier_scene1.png){width=382}
+
+- (1) Pattern Provider: Set to lock crafting "With redstone signal" and blocking mode turned on, with the relevant processing patterns.
+
+![Fill Pattern](ae2:diagrams/water_empty_pattern_small.png)
+
+![Fill Pattern](ae2:diagrams/lava_empty_pattern_small.png)
+
+- (2) Interface: In its default configuration.
+- (3) Storage Bus #1: In its default configuration.
+- (4) Annihilation Plane: No GUI to configure.
+- (5) Import Bus: Filtered to buckets.
+
+![Bucket](@minecraft:bucket){width=32}
+
+- (6) Storage Bus #2: In its default configuration.
+- To Main Network
+
+## Configurations
+
+* The [ME Pattern Provider](@ae2:pattern_provider) (1) is Set to lock crafting "With redstone signal" and blocking mode turned on,
+  with the relevant [Processing Pattern](@ae2:processing_pattern)s.
+  
+    ![Charger Pattern](ae2:diagrams/water_empty_pattern.png)
+    ![Charger Pattern](ae2:diagrams/lava_empty_pattern.png)
+
+* The [ME Interface](@ae2:interface) (2) is in its default configuration.
+* The first [ME Storage Bus](@ae2:storage_bus) (3) is in its default configuration.
+* The [ME Annihilation Plane](@ae2:annihilation_plane) (4) has no GUI and cannot be configured.
+* The [ME Import Bus](@ae2:import_bus) (5) is filtered to buckets.
+  ![Bucket](@minecraft:bucket){width=32}
+* The second [ME Storage Bus](@ae2:storage_bus) (6) is in its default configuration.
+
+## How It Works
+
+1. The [ME Pattern Provider](@ae2:pattern_provider) pushes the ingredients into the [ME Interface](@ae2:interface).
+   (Actually, as an optimization, it pushes directly through the storage bus asi fit was an extension of the provider's faces. The items never actually enter the interface.)
+2. Through mechanisms described in [pipe subnets]($example-setups/pipe-subnet),
+   the bucket ends up in the **Dispenser**.
+3. The **Redstone Comparator** detects the bucket in the dispenser and thus simultaneously powers the dispenser and locks
+   the [ME Pattern Provider](@ae2:pattern_provider).
+4. The dispenser dumps out the fluid from the bucket, it now has an empty bucket in itself.
+5. The [ME Import Bus](@ae2:import_bus) pulls the empty bucket out of the dispenser and stores it through the
+   [ME Storage Bus](@ae2:storage_bus) into the pattern provider, returning it to the main network.
+6. The comparator sees the dispenser is empty, unlocking the provider.

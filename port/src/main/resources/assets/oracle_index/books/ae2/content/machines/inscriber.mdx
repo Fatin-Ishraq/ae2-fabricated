@@ -1,0 +1,78 @@
+---
+title: Inscriber
+id: ae2:inscriber
+icon: ae2:inscriber
+---
+
+![](ae2:renders/items-blocks-machines_inscriber_blockimage1.png){width=228}
+
+The inscriber is used to inscribe circuits and [processors](@ae2:logic_processor) using [presses](@ae2:silicon_press), and to crush various items into dust.
+It can accept either AE2's power (AE) or Fabric/Forge Energy (E/FE). It can be sided, such that inserting items from different sides
+inserts them into different slots in its inventory. To facilitate this, it can be rotated with a [Certus Quartz Wrench](@ae2:certus_quartz_wrench).
+It can also be set to push the results of crafts to adjacent inventories.
+
+The size of the input buffer can be adjusted. For example, if you want to feed from one inventory into a big array of inscribers,
+you want a small buffer so that the materials are distributed between the inscribers more optimally (instead of the first
+inscriber filling up to 64 and the rest being empty).
+
+The 4 circuit presses are used to craft [processors](@ae2:logic_processor)
+
+  ![Inscriber Silicon Press](@ae2:silicon_press){width=64}
+
+  ![Inscriber Logic Press](@ae2:logic_processor_press){width=64}
+
+  ![Inscriber Calculation Press](@ae2:calculation_processor_press){width=64}
+
+  ![Inscriber Engineering Press](@ae2:engineering_processor_press){width=64}
+
+While the name press can be used to name blocks similar to an anvil, useful for labeling things in a [ME Pattern Access Terminal](@ae2:pattern_access_terminal).
+
+![Inscriber Name Press](@ae2:name_press){width=64}
+
+## Settings
+
+* The inscriber can be set to be sided (as explained below) or allow inputs to any slot from any side, with an internal filter deciding
+    what goes where. While in non-sided mode, items cannot be extracted from the top and bottom slots.
+* The inscriber can be set to push items into adjacent inventories.
+* The size of the input buffer can be adjusted, the large option is for a standalone inscriber you feed manually, the
+small option is to make large parallelized setups more viable.
+
+## The GUI And Sidedness
+
+When in sided mode, the inscriber filters what goes where by which side you insert or extract from.
+
+![Inscriber GUI](ae2:diagrams/inscriber_gui.png) ![Inscriber Sides](ae2:diagrams/inscriber_sides.png)
+
+A. **Top Input** accessed via the top side of the inscriber (items can be both pushed to and pulled from this slot)
+
+B. **Center Input** inserted to via the left, right, front, and rear sides of the inscriber (items can only be pushed to this slot, not pulled from)
+
+C. **Bottom Input** accessed via the bottom side of the inscriber (items can be both pushed to and pulled from this slot)
+
+D. **Output** pulled from via the left, right, front, and rear sides of the inscriber (items can only be pulled from this slot, not pushed to)
+
+## Simple Automation
+
+As an example, the sidedness and rotateability mean you can semi-automate inscribers like so:
+
+![](ae2:renders/items-blocks-machines_inscriber_scene2.png){width=204}
+
+Or just pipe into and out of the inscriber when in non-sided mode.
+
+## Upgrades
+
+The inscriber supports the following [upgrades](@ae2:basic_card):
+
+*   [Acceleration Card](@ae2:speed_card)
+
+## Recipe
+
+<CraftingRecipe
+    slots={[
+        'minecraft:iron_ingot', 'minecraft:piston', 'minecraft:iron_ingot',
+        'minecraft:copper_ingot', '', 'minecraft:iron_ingot',
+        'minecraft:iron_ingot', 'minecraft:piston', 'minecraft:iron_ingot'
+    ]}
+    result="ae2:inscriber"
+    count={1}
+/>

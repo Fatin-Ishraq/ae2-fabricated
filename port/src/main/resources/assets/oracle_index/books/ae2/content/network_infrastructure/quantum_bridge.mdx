@@ -1,0 +1,66 @@
+---
+title: Quantum Bridge
+id:
+  - ae2:quantum_link
+  - ae2:quantum_ring
+icon: ae2:quantum_ring
+---
+
+![A formed Quantum Network Bridge](ae2:diagrams/quantum_bridge_demonstration.png)
+
+Quantum Network Bridges can extend a [network]($ae2-mechanics/me-network-connections) over infinite distances and even between dimensions.
+They can carry 32 channels in total (regardless of how cables are connected to each face), essentially
+acting like a wireless [dense cable](@ae2:white_glass_cable).
+
+![](ae2:renders/items-blocks-machines_quantum_bridge_scene1.png){width=281}
+
+![](ae2:renders/items-blocks-machines_quantum_bridge_scene2.png){width=281}
+
+- An imaginary cable between the two endpoints
+
+Of note, **both sides must be chunkloaded** so a [Spatial Anchor](@ae2:spatial_anchor) or other chunkloader must be used
+if the 2 sides are far apart.
+
+# Quantum Ring
+
+![](ae2:renders/items-blocks-machines_quantum_bridge_blockimage3.png){width=228}
+
+Eight of these blocks placed around a [ME Quantum Link Chamber](@ae2:quantum_link) will create a
+Quantum Network Bridge. Only the 4 [ME Quantum Ring](@ae2:quantum_ring) blocks adjacent to
+the [ME Quantum Link Chamber](@ae2:quantum_link) will accept network connections,
+the 4 corner blocks cannot connect to cables.
+
+## Recipe
+
+<CraftingRecipe
+    slots={[
+        'minecraft:iron_ingot', 'ae2:logic_processor', 'minecraft:iron_ingot',
+        'ae2:engineering_processor', 'ae2:energy_cell', 'ae2:white_smart_dense_cable',
+        'minecraft:iron_ingot', 'ae2:logic_processor', 'minecraft:iron_ingot'
+    ]}
+    result="ae2:quantum_ring"
+    count={1}
+/>
+
+# Quantum Link Chamber
+
+![](ae2:renders/items-blocks-machines_quantum_bridge_blockimage4.png){width=228}
+
+One of these blocks surrounded by a [ME Quantum Ring](@ae2:quantum_ring)
+will create a Quantum Network Bridge. This block doesn't connect to any cables and only registers
+as part of the network with the full bridge is made.
+
+This block's inventory can only hold a single [Quantum Entangled Singularity](@ae2:quantum_entangled_singularity) and is
+automation accessible.
+
+## Recipe
+
+<CraftingRecipe
+    slots={[
+        'ae2:quartz_glass', 'ae2:fluix_pearl', 'ae2:quartz_glass',
+        'ae2:fluix_pearl', '', 'ae2:fluix_pearl',
+        'ae2:quartz_glass', 'ae2:fluix_pearl', 'ae2:quartz_glass'
+    ]}
+    result="ae2:quantum_link"
+    count={1}
+/>

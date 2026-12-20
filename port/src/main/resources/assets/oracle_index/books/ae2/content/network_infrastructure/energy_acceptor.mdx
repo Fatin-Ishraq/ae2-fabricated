@@ -1,0 +1,51 @@
+---
+title: Energy Acceptor
+id: ae2:energy_acceptor
+icon: ae2:energy_acceptor
+---
+
+![](ae2:renders/items-blocks-machines_energy_acceptor_blockimage1.png){width=228}
+
+ 
+
+![](ae2:renders/items-blocks-machines_energy_acceptor_scene2.png){width=114}
+
+The energy acceptor converts common forms of energy from other tech mods into AE2's internal form of [energy]($ae2-mechanics/energy),
+AE. While the [ME Controller](@ae2:controller) can also do this, controller faces are valuable so it's often better to use an energy
+acceptor instead.
+
+The ratios for conversion of Forge Energy and Techreborn Energy are
+
+*   2 FE = 1 AE (Forge)
+*   1 E  = 2 AE (Fabric)
+
+The speed of conversion is entirely dependent on how much AE your network can store, for reasons that are explained on
+[this page]($ae2-mechanics/energy).
+
+## Variants
+
+Energy acceptors come in 2 different variants: normal and flat/[subpart]($ae2-mechanics/cable-subparts). This allows you to make some setups more compact.
+
+Energy acceptors can be swapped between normal and flat in a crafting grid.
+
+## Recipe
+
+<CraftingRecipe
+    slots={[
+        'minecraft:iron_ingot', 'ae2:quartz_glass', 'minecraft:iron_ingot',
+        'ae2:quartz_glass', 'minecraft:copper_ingot', 'ae2:quartz_glass',
+        'minecraft:iron_ingot', 'ae2:quartz_glass', 'minecraft:iron_ingot'
+    ]}
+    result="ae2:energy_acceptor"
+    count={1}
+/>
+
+<CraftingRecipe
+    slots={[
+        'ae2:energy_acceptor', '', '',
+        '', '', '',
+        '', '', ''
+    ]}
+    result="ae2:cable_energy_acceptor"
+    count={1}
+/>

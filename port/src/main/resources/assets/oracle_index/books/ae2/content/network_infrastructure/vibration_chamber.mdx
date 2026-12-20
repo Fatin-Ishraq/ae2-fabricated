@@ -1,0 +1,48 @@
+---
+title: Vibration Chamber
+id: ae2:vibration_chamber
+icon: ae2:vibration_chamber
+---
+
+![](ae2:renders/items-blocks-machines_vibration_chamber_blockimage1.png){width=114}
+
+While the primary intended method of providing [energy]($ae2-mechanics/energy) to your network is an
+[Energy Acceptor](@ae2:energy_acceptor), the vibration chamber can directly generate small to middling amounts of AE.
+
+By default (no [upgrades](@ae2:basic_card) and default configs) it makes 40 AE/t.
+
+When the network's [energy]($ae2-mechanics/energy) storage is full, the vibration chamber throttles down to conserve
+fuel, but cannot fully shut off.
+
+## Settings
+
+*   The vibration chamber provides access to the global setting to view energy in AE or E/FE.
+
+## Upgrades
+
+The vibration chamber supports the following [upgrades](@ae2:basic_card):
+
+*   [Energy Card](@ae2:energy_card) increases the efficiency of the chamber by +50%, for a max of +150%, or 250% of the base efficiency.
+*   [Acceleration Card](@ae2:speed_card) increases the burn rate of the chamber by +50%, for a max of +150%, or 250% of the base power output.
+
+## Config
+
+The properties of the vibration chamber can be edited in common.json in the ae2 folder in the config folder of your .minecraft\
+directory.
+
+*   baseEnergyPerFuelTick sets the base, un-upgraded efficiency of the vibration chamber.
+*   minEnergyPerGameTick sets the lowest possible energy generation (the chamber will always slowly use some fuel even if the network
+    requires no energy).
+*   maxEnergyPerGameTick sets the un-upgraded max output (and speed) of the vibration chamber.
+
+## Recipe
+
+<CraftingRecipe
+    slots={[
+        'minecraft:copper_ingot', 'ae2:fluix_crystal', 'minecraft:copper_ingot',
+        'minecraft:iron_ingot', 'minecraft:furnace', 'minecraft:iron_ingot',
+        'minecraft:iron_ingot', 'ae2:energy_acceptor', 'minecraft:iron_ingot'
+    ]}
+    result="ae2:vibration_chamber"
+    count={1}
+/>

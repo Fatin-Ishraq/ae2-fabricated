@@ -1,0 +1,43 @@
+---
+title: Certus Growth
+icon: ae2:quartz_cluster
+---
+
+## Basically just copy-pasted from the getting started page
+
+![](ae2:renders/ae2-mechanics_certus-growth_scene1.png){width=85}
+
+Certus quartz buds will sprout from [budding certus blocks](@ae2:flawless_budding_quartz), similar to amethyst. If you break a bud that is not finished
+growing, it will drop one [Certus Quartz Dust](@ae2:certus_quartz_dust), unchanged by fortune. If you break a fully grown cluster, it will drop four
+[Certus Quartz Crystal](@ae2:certus_quartz_crystal)s, and fortune will increase this number.
+
+There are 4 tiers of budding certus blocks: Flawless, Flawed, Chipped, and Damaged, and you initially
+find them in [meteorites]($ae2-mechanics/meteorites).
+
+![](ae2:renders/ae2-mechanics_certus-growth_scene2.png){width=165}
+
+Every time a bud grows by another stage, the budding block has a chance to degrade by one tier, eventually turning into
+a plain certus quartz block. They can be repaired (and new budding blocks created) by throwing the budding block (or a
+certus quartz block) in water with one or more [Charged Certus Quartz Crystal](@ae2:charged_certus_quartz_crystal).
+
+**In-world transformation**: [Charged Certus Quartz Crystal](@ae2:charged_certus_quartz_crystal) + [Certus Quartz Block](@ae2:quartz_block), thrown into water → [Damaged Budding Certus Quartz](@ae2:damaged_budding_quartz)
+
+Flawless budding certus blocks will not degrade and will generate certus infinitely. However they cannot be crafted or moved
+with a pickaxe, even with silk touch. (they *can* be moved with [spatial storage]($ae2-mechanics/spatial-io) though)
+
+By themselves, certus quartz buds grow very slowly. Luckily the [Growth Accelerator](@ae2:growth_accelerator) massively
+accelerates this process when placed adjacent to the budding block. You should build a few of these as your first priority.
+
+![](ae2:renders/ae2-mechanics_certus-growth_scene3.png){width=127}
+
+Complex interactions mean each side of a budding block which is covered slows the cumulative growth rate from the budding block,
+which eventually overpowers the effect of more accelerators. Empirical testing shows thus:
+
+![Items/min for ratios](ae2:diagrams/certus_farm_speed_chart_1.png)
+
+![common setups](ae2:diagrams/certus_farm_speed_chart_2.png)
+
+If you don't have enough quartz to also make an [Energy Acceptor](@ae2:energy_acceptor) or [Vibration Chamber](@ae2:vibration_chamber),
+you can make a [Wooden Crank](@ae2:crank) and stick it on the end of your accelerator.
+
+Harvesting the certus automatically is [described here]($example-setups/simple-certus-farm).

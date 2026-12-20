@@ -1,0 +1,68 @@
+---
+title: ME Chest
+id: ae2:chest
+icon: ae2:chest
+---
+
+![](ae2:renders/items-blocks-machines_chest_scene1.png){width=114}
+
+The ME Chest acts like a miniature network with a [ME Terminal](@ae2:terminal), [ME Drive](@ae2:drive), and [Energy Acceptor](@ae2:energy_acceptor).
+While it can be used as a tiny storage network, its capacity for just one single [storage cell](@ae2:item_cell_housing)
+means it has limited utility as such.
+
+Instead, it is useful for interacting with specifically the storage cell mounted inside it. Its integrated terminal can only see and access
+the items in the mounted drive, while [devices]($ae2-mechanics/devices) on the general network can access items in any [network storage]($ae2-mechanics/import-export-storage),
+including ME chests.
+
+It has 2 different GUIs and is sided for item transport. Interacting with the top terminal opens the integrated terminal. Items can be inserted into
+the mounted storage cell through this face, but not extracted. Interacting with any other face opens the GUI with the slot for the storage cell
+and the priority settings. The cell can be inserted and removed by item logistics only through the face with the cell slot.
+
+It can be rotated with a [Certus Quartz Wrench](@ae2:certus_quartz_wrench).
+
+It has a small AE energy storage buffer, so if not on a network with an [energy cell](@ae2:energy_cell),
+inserting or extracting too many items at once may cause it to brown out.
+
+The terminal can be colored with a [Color Applicator](@ae2:color_applicator).
+
+![](ae2:renders/items-blocks-machines_chest_scene2.png){width=190}
+
+## Settings
+
+The ME Chest has all the same settings as a [ME Terminal](@ae2:terminal) or [ME Crafting Terminal](@ae2:crafting_terminal).
+It, however, does not support [View Cell](@ae2:view_cell)s.
+
+## Cell Status LEDs
+
+The cells in the chest have an LED on them which shows their status:
+
+| Color  | Status                                                                           |
+| :----- | :------------------------------------------------------------------------------- |
+| Green  | Empty                                                                            |
+| Blue   | Has some contents                                                                |
+| Orange | [Types]($ae2-mechanics/bytes-and-types) full, no new types can be added     |
+| Red    | [Bytes]($ae2-mechanics/bytes-and-types) full, no more items can be inserted |
+| Black  | No power or drive has no [channel]($ae2-mechanics/channels)                 |
+
+## Priority
+
+Priorities can be set by clicking the wrench in the top-right of the cell slot GUI.
+Items entering the network will start at the highest priority storage as
+their first destination. In the case of two storages or cells have the same priority,
+if one already contains the item, they will prefer that storage over any
+other. Any [partitioned](@ae2:cell_workbench) cells will be treated as already containing the item
+when in the same priority group as other storages. Items being removed from storage will
+be removed from the storage with the lowest priority. This priority system means as items are inserted and removed
+from network storage, higher priority storages will be filled and lower priority storages will be emptied.
+
+## Recipe
+
+<CraftingRecipe
+    slots={[
+        'minecraft:glass', 'ae2:terminal', 'minecraft:glass',
+        'ae2:fluix_glass_cable', '', 'ae2:fluix_glass_cable',
+        'minecraft:iron_ingot', 'minecraft:copper_ingot', 'minecraft:iron_ingot'
+    ]}
+    result="ae2:chest"
+    count={1}
+/>

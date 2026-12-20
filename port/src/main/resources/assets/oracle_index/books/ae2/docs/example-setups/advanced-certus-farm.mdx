@@ -1,0 +1,111 @@
+---
+title: Advanced Certus Farm
+icon: ae2:certus_quartz_crystal
+---
+
+This is basically just the [Semi-Auto Certus Farm]($example-setups/semiauto-certus-farm), except it has been fully integrated into your
+ME system.
+
+Instead of having a big stockpile of budding blocks and manually refreshing them every once in a while,
+this setup uses [Charger Automation]($example-setups/charger-automation) and [Throwing-In-Water Automation]($example-setups/throw-in-water-automation)
+to do it automatically.
+
+See [Certus Growth]($ae2-mechanics/certus-growth) for estimated speeds.
+
+**THIS IS A COMPLEX BUILD WITH STUFF HIDDEN BEHIND OTHER STUFF, PAN AROUND TO VIEW IT FROM ALL ANGLES**
+
+![](ae2:renders/example-setups_advanced-certus-farm_scene1.png){width=337}
+
+- (1) Annihilation Plane #1: No GUI to configure, but can be enchanted with Fortune.
+- (2) Storage Bus #1: Filtered to Certus Quartz Crystal.
+
+![Certus Quartz Crystal](@ae2:certus_quartz_crystal){width=32}
+
+- Cluster Breaker Subnet
+- (3) Annihilation Plane #2: No GUI to configure, but enchanted with Silk Touch.
+- (4) Storage Bus #2: Filtered to Certus Quartz Block.
+
+![](ae2:renders/example-setups_advanced-certus-farm_blockimage2.png){width=58}
+
+- Certus Block Breaker Subnet
+- (5) Formation Plane: In its default configuration.
+- (6) Import Bus: Filtered to Flawed Budding Certus Quartz.
+
+![](ae2:renders/example-setups_advanced-certus-farm_blockimage3.png){width=58}
+
+- Budding Block Placer Subnet
+- (7) Storage Bus #3: Filtered to Certus Quartz Crystal. Has priority set higher than your main storage.
+
+![Certus Quartz Crystal](@ae2:certus_quartz_crystal){width=32}
+
+- (8) Interface: Set to keep 1 Flawed Budding Certus Quartz in itself, has a Crafting Card.
+
+![](ae2:renders/example-setups_advanced-certus-farm_blockimage4.png){width=58}
+
+![Crafting Card](@ae2:crafting_card){width=32}
+
+- To Main Network, Charger Automation, and Throwing-In-Water Automation
+
+![](ae2:renders/example-setups_advanced-certus-farm_scene5.png){width=124}
+
+![](ae2:renders/example-setups_advanced-certus-farm_scene6.png){width=132}
+
+## Configurations
+
+### Cluster Breaker:
+
+* The first [ME Annihilation Plane](@ae2:annihilation_plane) (1) has no GUI and cannot be configured, but can be enchanted with Fortune.
+* The first [ME Storage Bus](@ae2:storage_bus) (2) is filtered to [Certus Quartz Crystal](@ae2:certus_quartz_crystal).
+
+### Certus Block Breaker:
+
+* The second [ME Annihilation Plane](@ae2:annihilation_plane) (3) has no GUI and cannot be configured, but must be enchanted with Silk Touch.
+* The second [ME Storage Bus](@ae2:storage_bus) (4) is filtered to [Certus Quartz Block](@ae2:quartz_block).
+
+### Budding Block Placer:
+
+* The [ME Formation Plane](@ae2:formation_plane) (5) is in its default configuration.
+* The [ME Import Bus](@ae2:import_bus) (6) is filtered to [Flawed Budding Certus Quartz](@ae2:flawed_budding_quartz).
+
+### On Main Network:
+
+* The third [ME Storage Bus](@ae2:storage_bus) (7) is filtered to [Certus Quartz Crystal](@ae2:certus_quartz_crystal), and has its
+  [priority]($ae2-mechanics/import-export-storage) set higher than your main storage.
+* The [ME Interface](@ae2:interface) (8) is set to keep 1 Flawed Budding Certus Quartz in itself, and has a [Crafting Card](@ae2:crafting_card).
+
+## How It Works
+
+### Cluster Breaker:
+
+The cluster breaker subnet works very similarly to the subnet in the [simple certus farm]($example-setups/simple-certus-farm).
+
+1. The [ME Annihilation Plane](@ae2:annihilation_plane) attempts to break what is in front of it, but can only break [Certus Quartz Cluster](@ae2:quartz_cluster)
+   because the only storage on the subnet is the [ME Storage Bus](@ae2:storage_bus), filtered to [Certus Quartz Crystal](@ae2:certus_quartz_crystal).
+2. The [ME Storage Bus](@ae2:storage_bus) stores the certus quartz crystals in the barrel.
+
+### Certus Block Breaker
+
+The certus block breaker subnet serves to break the depleted budding block once it turns into a plain [Certus Quartz Block](@ae2:quartz_block).
+It works similarly to the cluster breaker.
+
+1. The [ME Annihilation Plane](@ae2:annihilation_plane) attempts to break what is in front of it, but can only break [Certus Quartz Block](@ae2:quartz_block)
+   because the only storage on the subnet is the [ME Storage Bus](@ae2:storage_bus), filtered to [Certus Quartz Block](@ae2:quartz_block). 
+   The plane needs to have silk touch, so the budding block won't degrade upon being broken, and thus the plane won't break it prematurely.
+2. The [ME Storage Bus](@ae2:storage_bus) stores the certus quartz block in the [ME Interface](@ae2:interface), allowing the
+   [Throwing-In-Water Automation]($example-setups/throw-in-water-automation) to use it to make a new [Flawed Budding Certus Quartz](@ae2:flawed_budding_quartz).
+
+### Budding Block Placer
+
+The budding block placer subnet serves to place a new [Flawed Budding Certus Quartz](@ae2:flawed_budding_quartz) when the breaker subnet breaks the old depleted one.
+
+1. The [ME Import Bus](@ae2:import_bus) Imports a budding block from the [ME Interface](@ae2:interface) into [network storage]($ae2-mechanics/import-export-storage)
+2. The only storage on the subnet is the [ME Formation Plane](@ae2:formation_plane), which places the budding block.
+
+### On the Main Network
+
+* The [ME Storage Bus](@ae2:storage_bus) gives the main network (and also the [Charger Automation]($example-setups/charger-automation)) access to all of the certus quartz crystals in the barrel. It is set to
+  high [priority]($ae2-mechanics/import-export-storage) so that certus quartz crystals are preferentially
+  put back in the barrel instead of in your main storage.
+* The [ME Interface](@ae2:interface) gives the budding block placer subnet access to a [Flawed Budding Certus Quartz](@ae2:flawed_budding_quartz), and
+    gives the certus block breaker subnet a way to get the depleted blocks back into the main network. The
+    [Crafting Card](@ae2:crafting_card) allows the interface to request new budding blocks from the main network's [autocrafting]($ae2-mechanics/autocrafting).

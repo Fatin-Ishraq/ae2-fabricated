@@ -1,0 +1,37 @@
+---
+title: Growth Accelerator
+id: ae2:growth_accelerator
+icon: ae2:growth_accelerator
+---
+
+![](ae2:renders/items-blocks-machines_growth_accelerator_blockimage1.png){width=114}
+
+The Growth Accelerator massively accelerates [the growth of]($ae2-mechanics/certus-growth) certus or amethyst when placed adjacent to the budding block.
+
+Curiously, it can *also* accelerate the growth of various plants.
+
+It does this by applying "random ticks" to the adjacent blocks, in addition to the random ticks that happen naturally.
+In theory this means  1 accelerator should make things grow ~90x faster than normal, and the effect stacks additively.
+
+![](ae2:renders/items-blocks-machines_growth_accelerator_scene2.png){width=248}
+
+Power can be provided via the top or bottom, via either AE2's [cables](@ae2:white_glass_cable), or other mod power cables. It can
+accept either AE2's power (AE) or Forge Energy (FE).
+
+To power it manually, place a [Wooden Crank](@ae2:crank) on the top or bottom and right-click it.
+
+The top and the bottom can be identified by the pink flux greebles on them.
+
+![](ae2:renders/items-blocks-machines_growth_accelerator_scene3.png){width=190}
+
+## Recipe
+
+<CraftingRecipe
+    slots={[
+        'minecraft:iron_ingot', 'ae2:fluix_glass_cable', 'minecraft:iron_ingot',
+        'ae2:quartz_glass', 'ae2:fluix_block', 'ae2:quartz_glass',
+        'minecraft:iron_ingot', 'ae2:fluix_glass_cable', 'minecraft:iron_ingot'
+    ]}
+    result="ae2:growth_accelerator"
+    count={1}
+/>

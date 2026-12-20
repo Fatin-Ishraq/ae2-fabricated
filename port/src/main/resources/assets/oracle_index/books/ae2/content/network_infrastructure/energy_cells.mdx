@@ -1,0 +1,77 @@
+---
+title: Energy Cells
+id:
+  - ae2:energy_cell
+  - ae2:dense_energy_cell
+  - ae2:creative_energy_cell
+icon: ae2:energy_cell
+---
+
+![](ae2:renders/items-blocks-machines_energy_cells_blockimage1.png){width=228}
+
+  
+
+![](ae2:renders/items-blocks-machines_energy_cells_blockimage2.png){width=228}
+
+  
+
+![](ae2:renders/items-blocks-machines_energy_cells_blockimage3.png){width=228}
+
+Energy cells give a network more [energy]($ae2-mechanics/energy) storage. Some amount of energy buffer helps to smooth
+out spikes in energy draw when large amounts of items are inserted or extracted, and larger amounts of energy storage
+allow the network to run while energy isn't being generated (like at night with solar panels) or handle the massive instantaneous
+energy draw of [spatial storage]($ae2-mechanics/spatial-io).
+
+## Fill Bars
+
+![](ae2:renders/items-blocks-machines_energy_cells_blockimage4.png){width=114}
+
+![](ae2:renders/items-blocks-machines_energy_cells_blockimage5.png){width=114}
+
+![](ae2:renders/items-blocks-machines_energy_cells_blockimage6.png){width=114}
+
+![](ae2:renders/items-blocks-machines_energy_cells_blockimage7.png){width=114}
+
+![](ae2:renders/items-blocks-machines_energy_cells_blockimage8.png){width=114}
+
+The bars on the side of a cell correspond to how much energy it has.
+
+*   0 when below 25% charge
+*   1 when between 25% and 50% charge
+*   2 when between 50% and 75% charge
+*   3 when between 75% and 99% charge
+*   4 when above 99% charge
+
+## Types Of Cell
+
+*   The [Energy Cell](@ae2:energy_cell) can store 200k AE, and just one should be sufficient for most use cases, handling the power surges
+    of normal network use with ease.
+*   The [Dense Energy Cell](@ae2:dense_energy_cell) can store 1.6M AE and is for when you want to run a network off of stored power, or
+    handle the massive instantaneous energy draw of large [spatial storage]($ae2-mechanics/spatial-io) setups.
+*   The [Creative Energy Cell](@ae2:creative_energy_cell) is a creative item for testing, providing UNLIMITED POWAHHHH or whatever.
+
+## Recipes
+
+  
+
+<CraftingRecipe
+    slots={[
+        'ae2:certus_quartz_crystal', 'ae2:fluix_dust', 'ae2:certus_quartz_crystal',
+        'ae2:fluix_dust', 'ae2:quartz_glass', 'ae2:fluix_dust',
+        'ae2:certus_quartz_crystal', 'ae2:fluix_dust', 'ae2:certus_quartz_crystal'
+    ]}
+    result="ae2:energy_cell"
+    count={1}
+/>
+
+  
+
+<CraftingRecipe
+    slots={[
+        'ae2:energy_cell', 'ae2:energy_cell', 'ae2:energy_cell',
+        'ae2:energy_cell', 'ae2:calculation_processor', 'ae2:energy_cell',
+        'ae2:energy_cell', 'ae2:energy_cell', 'ae2:energy_cell'
+    ]}
+    result="ae2:dense_energy_cell"
+    count={1}
+/>

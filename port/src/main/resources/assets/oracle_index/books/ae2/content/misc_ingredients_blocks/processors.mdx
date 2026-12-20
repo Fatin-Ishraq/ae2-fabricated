@@ -1,0 +1,80 @@
+---
+title: Processors
+id:
+  - ae2:logic_processor
+  - ae2:calculation_processor
+  - ae2:engineering_processor
+  - ae2:printed_silicon
+  - ae2:printed_logic_processor
+  - ae2:printed_calculation_processor
+  - ae2:printed_engineering_processor
+  - ae2:silicon
+icon: ae2:logic_processor
+---
+
+![Logic Processor](@ae2:logic_processor){width=64}
+
+  ![Calculation Processor](@ae2:calculation_processor){width=64}
+
+  ![Engineering Processor](@ae2:engineering_processor){width=64}
+
+Processors are one of the primary ingredients in AE2 [devices]($ae2-mechanics/devices) and machines. They are also one of your first
+big automation challenges. There are three types of processor, made with gold, [Certus Quartz Crystal](@ae2:certus_quartz_crystal),
+and diamond respectively. They are made using [presses](@ae2:silicon_press) in an [Inscriber](@ae2:inscriber), in a multi-step
+process (usually achieved via a series of inscribers and filtered piping).
+
+## Production Steps
+
+  1.  Gather/make the required ingredients: silicon, redstone, gold, [Certus Quartz Crystal](@ae2:certus_quartz_crystal), diamond.
+
+  
+
+**Furnace**: [Certus Quartz Dust](@ae2:certus_quartz_dust) → [Silicon](@ae2:silicon)
+
+  
+
+  2.  Press the prerequisite printed circuit components
+
+  
+
+    
+
+**Inscriber** inscribes (keeps the top and bottom items): top: [Inscriber Silicon Press](@ae2:silicon_press), middle: [Silicon](@ae2:silicon) → [Printed Silicon](@ae2:printed_silicon)
+
+    
+
+**Inscriber** inscribes (keeps the top and bottom items): top: [Inscriber Logic Press](@ae2:logic_processor_press), middle: **Gold Ingot** → [Printed Logic Circuit](@ae2:printed_logic_processor)
+
+  
+
+  
+
+    
+
+**Inscriber** inscribes (keeps the top and bottom items): top: [Inscriber Calculation Press](@ae2:calculation_processor_press), middle: [Certus Quartz Crystal](@ae2:certus_quartz_crystal) → [Printed Calculation Circuit](@ae2:printed_calculation_processor)
+
+    
+
+**Inscriber** inscribes (keeps the top and bottom items): top: [Inscriber Engineering Press](@ae2:engineering_processor_press), middle: **Diamond** → [Printed Engineering Circuit](@ae2:printed_engineering_processor)
+
+  
+
+  
+
+  3.  Final assembly
+
+  
+
+    
+
+**Inscriber** presses: top: [Printed Logic Circuit](@ae2:printed_logic_processor), middle: **Redstone Dust**, bottom: [Printed Silicon](@ae2:printed_silicon) → [Logic Processor](@ae2:logic_processor)
+
+    
+
+**Inscriber** presses: top: [Printed Calculation Circuit](@ae2:printed_calculation_processor), middle: **Redstone Dust**, bottom: [Printed Silicon](@ae2:printed_silicon) → [Calculation Processor](@ae2:calculation_processor)
+
+  
+
+  
+
+**Inscriber** presses: top: [Printed Engineering Circuit](@ae2:printed_engineering_processor), middle: **Redstone Dust**, bottom: [Printed Silicon](@ae2:printed_silicon) → [Engineering Processor](@ae2:engineering_processor)

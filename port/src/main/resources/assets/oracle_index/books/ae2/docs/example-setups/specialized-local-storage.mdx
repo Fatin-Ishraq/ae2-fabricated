@@ -1,0 +1,48 @@
+---
+title: Specialized Local Storage
+icon: ae2:drive
+---
+
+Utilizing one of the [special behaviors of the Interface](@ae2:interface), a
+[subnetwork]($ae2-mechanics/subnetworks) can present the contents of its storage to the main network, without being able
+to see the main network's storage, and taking up only 1 [channel]($ae2-mechanics/channels).
+
+This is useful for local storage at some farm, so that the items will not overflow into your main storage.
+
+![](ae2:renders/example-setups_specialized-local-storage_scene1.png){width=308}
+
+- (1) Some method of importing items (in this case an interface)
+- (2) Drive: Has some cells in it. The cells should be filtered to whatever the farm outputs. The cells can have Equal Distribution Cards and Overflow Destruction Cards.
+
+![4k ME Item Storage Cell](@ae2:item_storage_cell_4k){width=32}
+
+![Equal Distribution Card](@ae2:equal_distribution_card){width=32}
+
+![Overflow Destruction Card](@ae2:void_card){width=32}
+
+- (3) Crafting Terminal: This can see the contents of the Drive on the subnet, but not the contents of your main network's storage.
+- (4) Interface #2: In its default configuration.
+- (5) Storage Bus: Has priority set higher than the main storage, can be filtered to whatever the farm outputs.
+- Crafting Terminal: This can see both the contents of the main network's storage *and* the subnetwork.
+- To Main Network
+
+## Configurations
+
+* The first [ME Interface](@ae2:interface) (1) simply accepts items from whatever farm you have and pushes them into the subnet.
+* The [ME Drive](@ae2:drive) (2) has some [cells](@ae2:item_cell_housing) in it. The cells should be
+  [partitioned](@ae2:cell_workbench) to whatever the farm outputs.
+  The cells can have [Equal Distribution Card](@ae2:equal_distribution_card)s and [Overflow Destruction Card](@ae2:void_card)s.
+* The second [ME Interface](@ae2:interface) (4) is in its default configuration.
+* The [ME Storage Bus](@ae2:storage_bus) has its [priority]($ae2-mechanics/import-export-storage) set
+  higher than the main storage. It can be filtered to whatever the farm outputs.
+
+## How It Works
+
+* The [ME Interface](@ae2:interface) on the subnet shows the [ME Storage Bus](@ae2:storage_bus) on the main network the contents of
+the [ME Drive](@ae2:drive). This means the storage bus can directly pull items from and push items to the cells in the drive.
+* The storage bus is set to high [priority]($ae2-mechanics/import-export-storage) so that items are preferentially
+  put back in the subnet instead of in your main storage.
+* Importantly, if the cells in the subnet fill up, the items will not overflow into the main network. If the farm is of a type
+that breaks if it backs up, [Overflow Destruction Card](@ae2:void_card)s can be used to delete the excess items instead. 
+* If the farm outputs multiple items, [Equal Distribution Card](@ae2:equal_distribution_card)s can stop one item from filling all the cells
+and not letting the other items be stored.

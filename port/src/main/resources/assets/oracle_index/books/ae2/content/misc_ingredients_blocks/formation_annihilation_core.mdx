@@ -1,0 +1,37 @@
+---
+title: Formation and Annihilation Cores
+id:
+  - ae2:formation_core
+  - ae2:annihilation_core
+icon: ae2:formation_core
+---
+
+![Formation Core](@ae2:formation_core){width=64}
+
+  ![Annihilation Core](@ae2:annihilation_core){width=64}
+
+These are the primary components of AE2 input and output [devices]($ae2-mechanics/devices). Using the power of [Fluix Crystal](@ae2:fluix_crystal) and
+a [logic processor](@ae2:logic_processor) it allows devices to input and output items, blocks, fluids, etc. (No actual function, just
+a crafting intermediate)
+
+## Recipes
+
+<CraftingRecipe
+    slots={[
+        'ae2:certus_quartz_crystal', 'ae2:fluix_dust', 'ae2:logic_processor',
+        '', '', '',
+        '', '', ''
+    ]}
+    result="ae2:formation_core"
+    count={2}
+/>
+
+<CraftingRecipe
+    slots={[
+        'minecraft:quartz', 'ae2:fluix_dust', 'ae2:logic_processor',
+        '', '', '',
+        '', '', ''
+    ]}
+    result="ae2:annihilation_core"
+    count={2}
+/>
