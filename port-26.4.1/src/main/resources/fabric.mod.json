@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "id": "ae2",
+  "version": "${version}",
+  "name": "Applied Energistics 2: Fabricated",
+  "description": "Unofficial experimental Fabric port of Applied Energistics 2 26.4.1-alpha, not made or supported by the AE2 team. Proposed 26.4.1 contribution; please use the Fabricated issue tracker after maintainer acceptance.",
+  "authors": [
+    "TeamAppliedEnergistics (original mod)"
+  ],
+  "contributors": [
+    "Fatin-Ishraq (Fabric port)",
+    "morrisjsys (26.4.1 contribution)"
+  ],
+  "contact": {
+    "homepage": "https://github.com/Fatin-Ishraq/ae2-fabricated",
+    "sources": "https://github.com/Fatin-Ishraq/ae2-fabricated",
+    "issues": "https://github.com/Fatin-Ishraq/ae2-fabricated/issues"
+  },
+  "license": [
+    "LGPL-3.0-only",
+    "MIT",
+    "CC-BY-NC-SA-3.0"
+  ],
+  "icon": "logo.png",
+  "environment": "*",
+  "entrypoints": {
+    "server": [
+      "appeng.core.AppEngServerStartup"
+    ],
+    "client": [
+      "appeng.client.AppEngClientStartup"
+    ],
+    "jei_mod_plugin": [
+      "appeng.client.integrations.jei.JEIPlugin"
+    ],
+    "jade": [
+      "appeng.integration.modules.jade.JadeModule"
+    ]
+  },
+  "mixins": [
+    "ae2.mixins.json"
+  ],
+  "accessWidener": "ae2.classtweaker",
+  "depends": {
+    "fabricloader": ">=0.20.1",
+    "fabric-api": ">=0.170.1+26.4.1",
+    "minecraft": "26.4.1",
+    "java": ">=25"
+  },
+  "breaks": {
+    "appliedenergistics2": "*"
+  },
+  "custom": {
+    "modmenu": {
+      "badges": []
+    },
+    "ae2-fabric:unofficial": true,
+    "ae2-fabric:upstream": "https://github.com/AppliedEnergistics/Applied-Energistics-2 (v${upstream_version})",
+    "ae2-fabric:source-base": "https://github.com/Fatin-Ishraq/ae2-fabricated/tree/1d5d638e77ed6e84f7407a0ae5f10a665aa0a943"
+  }
+}

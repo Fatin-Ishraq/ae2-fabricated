@@ -1,0 +1,19 @@
+{
+  "type": "ae2:entropy",
+  "input": {
+    "fluid": {
+      "id": "minecraft:water",
+      "properties": {
+        "source": "false"
+      }
+    }
+  },
+  "mode": "cool",
+  "output": {
+    "drops": [
+      {
+        "id": "minecraft:snowball"
+      }
+    ]
+  }
+}

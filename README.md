@@ -18,6 +18,7 @@ possible: same content, same recipes, same mod ID (`ae2`) and the same `appeng.a
 | 26.1.2 | `26.1.13-beta` (+1 fix from the `26.1` branch) | `26.1.13-beta.1+fabric` | `port-26.1.2/` |
 | 26.2 | `v26.2.1-alpha` | `26.2.1-alpha.1+fabric` | `port-26.2/` |
 | 26.3 | `v26.3.1-alpha` | `26.3.1-alpha.1+fabric` | `port-26.3/` |
+| 26.4.1 | `v26.4.1-alpha` | `26.4.1-alpha.1+fabric` | `port-26.4.1/` |
 
 All versions need [Fabric API](https://modrinth.com/mod/fabric-api). Team Reborn Energy is bundled. All releases
 are **alpha**: they pass upstream's automated tests, but haven't had much real-world play yet.
@@ -26,7 +27,8 @@ are **alpha**: they pass upstream's automated tests, but haven't had much real-w
 
 - **1.21.1:** all 466 upstream unit tests and all 69 upstream game tests pass. The game tests cover ME networks,
   autocrafting, P2P, spatial IO, channels and pattern providers.
-- **26.x:** each version passes 539 unit tests and all 77 game tests.
+- **26.1.2–26.3:** each version passes 539 unit tests and all 77 game tests.
+- **26.4.1 (experimental):** 575 unit test executions (574 passed, one pre-existing disabled test), and all 81 required dedicated-server GameTests passed. See the port notes for verification limits.
 - **Client playtests:** every version has a scripted client playtest. It builds a showcase network and takes
   screenshots of it.
   - The world: cables, parts, facades, the crafting CPU, the quantum bridge and the area overlay.
@@ -50,7 +52,7 @@ See [NOTES.md](NOTES.md) for the full porting log, design decisions and known ga
 ## Building
 
 1.21.1 needs JDK 21 and 26.x needs JDK 25. Each version is its own Gradle project; replace `port` with `port-26.1.2`,
-`port-26.2` or `port-26.3` for the others.
+`port-26.2`, `port-26.3` or `port-26.4.1` for the others.
 
 ```
 cd port
@@ -66,7 +68,7 @@ cd port
 ## Repository layout
 
 - `port/`: the 1.21.1 port.
-- `port-26.1.2/`, `port-26.2/`, `port-26.3/`: the Minecraft 26.x ports.
+- `port-26.1.2/`, `port-26.2/`, `port-26.3/`, `port-26.4.1/`: the Minecraft 26.x ports.
 - `branding/`: the icon and the script that makes it.
 - `tools/`: the scripts used to port and maintain the code (merge helpers, import rewriter, resource converter). Some
   expect an upstream AE2 checkout in `upstream/` (see NOTES.md).

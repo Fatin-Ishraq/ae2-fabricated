@@ -1,0 +1,58 @@
+{
+  "$schema": "schema.json",
+  "includes": ["common/common.json", "common/player_inventory.json"],
+  "generatedBackground": {
+    "width": 176,
+    "height": 199
+  },
+  "sprites": {
+    "input": {
+      "sprite": "ae2:background/condenser_input",
+      "left": 48,
+      "top": 49
+    },
+    "progressBar": {
+      "sprite": "ae2:progress_bar_track",
+      "left": 120,
+      "top": 25
+    }
+  },
+  "slots": {
+    "MACHINE_INPUT": {
+      "left": 51,
+      "top": 52
+    },
+    "STORAGE_CELL": {
+      "left": 101,
+      "top": 26
+    },
+    "MACHINE_OUTPUT": {
+      "left": 105,
+      "top": 52,
+      "background": {
+        "sprite": "ae2:slot_large"
+      }
+    }
+  },
+  "text": {
+    "dialog_title": {
+      "text": {
+        "translate": "gui.ae2.Condenser"
+      },
+      "position": {
+        "left": 8,
+        "top": 6
+      }
+    }
+  },
+  "widgets": {
+    "mode": {
+      "left": 129,
+      "top": 53
+    },
+    "progressBar": {
+      "left": 120,
+      "top": 25
+    }
+  }
+}
