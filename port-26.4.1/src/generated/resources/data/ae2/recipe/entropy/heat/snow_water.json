@@ -1,0 +1,18 @@
+{
+  "type": "ae2:entropy",
+  "input": {
+    "block": {
+      "id": "minecraft:snow"
+    }
+  },
+  "mode": "heat",
+  "output": {
+    "fluid": {
+      "id": "minecraft:water",
+      "properties": {
+        "level": "1",
+        "source": "false"
+      }
+    }
+  }
+}

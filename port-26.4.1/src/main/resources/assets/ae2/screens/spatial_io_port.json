@@ -1,0 +1,69 @@
+{
+  "$schema": "schema.json",
+  "includes": ["common/common.json", "common/player_inventory.json"],
+  "generatedBackground": {
+    "width": 176,
+    "height": 199
+  },
+  "sprites": {
+    "input": {
+      "sprite": "ae2:background/spatial_io_input",
+      "left": 49,
+      "top": 45
+    }
+  },
+  "slots": {
+    "MACHINE_INPUT": {
+      "left": 52,
+      "top": 48
+    },
+    "MACHINE_OUTPUT": {
+      "left": 113,
+      "top": 48,
+      "background": {
+        "sprite": "ae2:slot_large"
+      }
+    }
+  },
+  "text": {
+    "dialog_title": {
+      "text": {
+        "translate": "gui.ae2.SpatialIOPort"
+      },
+      "position": {
+        "left": 8,
+        "top": 6
+      }
+    },
+    "stored_power": {
+      "position": {
+        "left": 13,
+        "top": 21
+      }
+    },
+    "max_power": {
+      "position": {
+        "left": 13,
+        "top": 31
+      }
+    },
+    "required_power": {
+      "position": {
+        "left": 13,
+        "top": 73
+      }
+    },
+    "efficiency": {
+      "position": {
+        "left": 13,
+        "top": 83
+      }
+    },
+    "scs_size": {
+      "position": {
+        "left": 13,
+        "top": 93
+      }
+    }
+  }
+}

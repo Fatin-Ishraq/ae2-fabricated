@@ -1,0 +1,62 @@
+{
+  "$schema": "schema.json",
+  "includes": [
+    "common/common.json",
+    "common/player_inventory.json",
+    "common/toolbox.json"
+  ],
+  "generatedBackground": {
+    "width": 176,
+    "height": 199
+  },
+  "sprites": {
+    "grid": {
+      "sprite": "ae2:background/molecular_assembler_grid",
+      "left": 26,
+      "top": 28
+    },
+    "progressBar": {
+      "sprite": "ae2:progress_bar_track",
+      "left": 148,
+      "top": 48
+    }
+  },
+  "slots": {
+    "MACHINE_CRAFTING_GRID": {
+      "left": 29,
+      "top": 31,
+      "grid": "BREAK_AFTER_3COLS",
+      "background": {
+        "visible": false
+      }
+    },
+    "ENCODED_PATTERN": {
+      "left": 126,
+      "top": 16
+    },
+    "MACHINE_OUTPUT": {
+      "left": 126,
+      "top": 49,
+      "background": {
+        "sprite": "ae2:slot_large"
+      }
+    }
+  },
+  "text": {
+    "dialog_title": {
+      "text": {
+        "translate": "gui.ae2.MolecularAssembler"
+      },
+      "position": {
+        "left": 8,
+        "top": 6
+      }
+    }
+  },
+  "widgets": {
+    "progressBar": {
+      "left": 148,
+      "top": 48
+    }
+  }
+}

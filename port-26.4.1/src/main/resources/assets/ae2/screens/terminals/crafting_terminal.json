@@ -1,0 +1,62 @@
+{
+  "$schema": "../schema.json",
+  "includes": ["terminal.json"],
+  "helpTopic": "items-blocks-machines/terminals.md#crafting-terminal-ui",
+  "slots": {
+    "CRAFTING_GRID": {
+      "left": 26,
+      "bottom": 158,
+      "grid": "BREAK_AFTER_3COLS",
+      "background": {
+        "visible": false
+      }
+    },
+    "CRAFTING_RESULT": {
+      "left": 134,
+      "bottom": 140,
+      "background": {
+        "visible": false
+      }
+    }
+  },
+  "sprites": {
+    "craftingGrid": {
+      "sprite": "ae2:background/crafting_terminal_grid",
+      "left": 7,
+      "bottom": 166
+    }
+  },
+  "text": {
+    "dialog_title": {
+      "text": {
+        "translate": "gui.ae2.Terminal"
+      },
+      "position": {
+        "left": 8,
+        "top": 6
+      }
+    },
+    "crafting_grid_title": {
+      "text": {
+        "translate": "gui.ae2.CraftingTerminal"
+      },
+      "position": {
+        "left": 8,
+        "bottom": 177
+      }
+    }
+  },
+  "terminalStyle": {
+    "bottomHeight": 180
+  },
+  "widgets": {
+    "clearCraftingGrid": {
+      "left": 81,
+      "bottom": 159
+    },
+    "clearToPlayerInv": {
+      "left": 91,
+      "bottom": 159
+    }
+  }
+}

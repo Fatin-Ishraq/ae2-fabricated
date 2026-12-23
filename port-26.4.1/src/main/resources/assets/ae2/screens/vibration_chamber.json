@@ -1,0 +1,47 @@
+{
+  "$schema": "schema.json",
+  "includes": [
+    "common/common.json",
+    "common/player_inventory.json",
+    "common/toolbox.json"
+  ],
+  "generatedBackground": {
+    "width": 176,
+    "height": 168
+  },
+  "sprites": {
+    "burnProgress": {
+      "sprite": "ae2:background/vibration_chamber_burn_empty",
+      "left": 81,
+      "top": 21
+    },
+    "generationRateBar": {
+      "sprite": "ae2:progress_bar_track",
+      "left": 99,
+      "top": 36
+    }
+  },
+  "slots": {
+    "MACHINE_INPUT": {
+      "left": 80,
+      "top": 37
+    }
+  },
+  "text": {
+    "dialog_title": {
+      "text": {
+        "translate": "gui.ae2.VibrationChamber"
+      },
+      "position": {
+        "left": 8,
+        "top": 6
+      }
+    }
+  },
+  "widgets": {
+    "generationRateBar": {
+      "left": 99,
+      "top": 36
+    }
+  }
+}

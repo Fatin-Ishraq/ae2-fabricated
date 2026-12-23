@@ -336,3 +336,14 @@ EMI is compiled against its 1.21.1 API jar, as upstream does.
 - Human playtest on each version, including recipe viewers (JEI, REI, EMI) and Jade/WTHIT tooltips, which the scripted
   playtest does not cover.
 - Optional: a Fabric API for spatial sky rendering, a config screen, and porting datagen.
+
+## Minecraft 26.4.1 (experimental contribution)
+
+- Target: upstream AE2 tag `v26.4.1-alpha` (commit `27d59498835baa07b58c7fb8535516c6d2babaed`), based on Fabricated 26.3 at `1d5d638e77ed6e84f7407a0ae5f10a665aa0a943`.
+- Separate build at `port-26.4.1/`: Minecraft 26.4.1, Java 25, Gradle 9.9.0, Loom 1.20.2, Fabric Loader 0.20.1, Fabric API 0.170.1+26.4.1, Team Reborn Energy 5.0.0 bundled. No previous version's source tree is modified.
+- Adapted model lighting and rendering/OIT, menu slots, saved data types, fluid/energy transfer, registries, dispenser test bootstrap, JEI, tags and recipe syntax for the new upstream version.
+- Baseline comparison with unmodified official NeoForge 26.4.1-alpha: 575 unit executions on each loader, exact test/outcome multiset match (574 passed, one explicitly disabled upstream); 81/81 standard required GameTests passed on each. All 1,408 official main/client Java source paths remain; 1,129 unchanged after newline normalization. All 556 recipes retained after normalizing loader syntax. Two additional private upstream plot methods were temporarily enabled in the Fabric test checkout and passed, then restored to upstream visibility.
+- Packaged dev alpha reached multiplayer play in a real Fabric client/server; the full scripted graphical client run was blocked by VM graphics support. Long-duration persistence, optional integrations, detailed rendering, modpack compatibility, and performance remain unverified. Tests are not a guarantee of parity.
+- Retains existing limitations: no GuideME, Curios, The One Probe or in-game config screen; vanilla spatial sky effects; loader-specific NeoForge events and raid-hero gifting data map unavailable. Do **not** migrate existing NeoForge AE2 saves directly because fluid units differ.
+- Build using an installed JDK 25: `cd port-26.4.1 && ./gradlew build`; run `./gradlew runGametest` and, on a graphical machine, `./gradlew runClientGameTest`.
+- Original AE2 and Fabricated authors and license notices are retained. Proposed as noncommercial, experimental source contribution under the existing licenses, not an official release.

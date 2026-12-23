@@ -1,0 +1,17 @@
+{
+  "type": "ae2:entropy",
+  "input": {
+    "fluid": {
+      "id": "minecraft:water",
+      "properties": {
+        "source": "true"
+      }
+    }
+  },
+  "mode": "cool",
+  "output": {
+    "block": {
+      "id": "minecraft:ice"
+    }
+  }
+}
