@@ -20,6 +20,8 @@ package appeng.spatial;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.concurrent.TimeUnit;
+import java.util.concurrent.locks.LockSupport;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
@@ -40,10 +42,13 @@ import net.minecraft.world.phys.Vec3;
 import it.unimi.dsi.fastutil.longs.LongOpenHashSet;
 import it.unimi.dsi.fastutil.longs.LongSet;
 
+import appeng.core.AELog;
 import appeng.core.definitions.AEBlocks;
 import appeng.core.stats.AdvancementTriggers;
 
 public class SpatialStorageHelper {
+
+    private static final long ENTITY_LOAD_TIMEOUT_NANOS = TimeUnit.SECONDS.toNanos(10);
 
     private static SpatialStorageHelper instance;
 
@@ -225,8 +230,30 @@ public class SpatialStorageHelper {
         if (!chunksLoaded.isEmpty()) {
             entityManager.permanentStorage.flush(false);
             entityManager.tick();
+            waitForEntityChunks(level, chunksLoaded);
         }
         return chunksLoaded;
+    }
+
+    /**
+     * FABRIC: In vanilla, the flush above has already loaded the entities. C2ME reads them on its own threads and hands
+     * them to the chunk source's task queue, which flush doesn't run, so entities would be left behind. Run that queue
+     * until the chunks are loaded.
+     */
+    private static void waitForEntityChunks(ServerLevel level, LongSet chunks) {
+        var entityManager = level.entityManager;
+        var start = System.nanoTime();
+        while (!chunks.longStream().allMatch(entityManager::areEntitiesLoaded)) {
+            if (System.nanoTime() - start > ENTITY_LOAD_TIMEOUT_NANOS) {
+                AELog.error("Entities in %s were not loaded in time for a spatial transition and stay where they are.",
+                        level.dimension().location());
+                return;
+            }
+            if (!level.getChunkSource().pollTask()) {
+                LockSupport.parkNanos(100_000);
+            }
+            entityManager.tick();
+        }
     }
 
     // Marks chunks previously loaded by loadEntityChunksSynchronously as unloadable
