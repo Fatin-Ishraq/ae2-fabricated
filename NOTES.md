@@ -172,6 +172,9 @@ not merged blindly; Fabric changes were ported by hand where needed (P2P transac
   accessory slots, and `CuriosItemLocator`, `CuriosHotkeyAction` and `SearchInventoryEvent` use them (class names kept
   to keep the diff small). `data/trinkets` enables `legs/belt` for players and tags upstream's curio items for
   `legs/belt` and `legs/pouch` (the pouch slot comes from other mods, such as Scout).
+  `CreativeModeInventoryScreenMixin` works around a Trinkets 3.10.0 bug: in creative mode, an item taken out of an
+  accessory slot stayed there on the server. Test in the game with
+  `./gradlew runPlaytest -PwithTrinkets -PplaytestSteps=trinkets`.
 - **Data generators** (`datagen`): not ported to Fabric datagen. The port uses upstream's committed datagen output
   (`src/generated`), converted with `tools/convert_resources.py`. On a version bump, copy upstream's
   `src/generated` and re-run the converter. Porting the NeoForge model/blockstate builders would need a

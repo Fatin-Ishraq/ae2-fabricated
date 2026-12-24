@@ -158,6 +158,12 @@ dependencies {
     modCompileOnly("maven.modrinth:trinkets:${project.trinkets_version}") { transitive = false }
     modCompileOnly("org.ladysnake.cardinal-components-api:cardinal-components-base:${project.cca_version}") { transitive = false }
     modCompileOnly("org.ladysnake.cardinal-components-api:cardinal-components-entity:${project.cca_version}") { transitive = false }
+    // Test the accessory slots in the game: ./gradlew runPlaytest -PwithTrinkets -PplaytestSteps=trinkets
+    if (project.hasProperty('withTrinkets')) {
+        modLocalRuntime("maven.modrinth:trinkets:${project.trinkets_version}") { transitive = false }
+        modLocalRuntime("org.ladysnake.cardinal-components-api:cardinal-components-base:${project.cca_version}") { transitive = false }
+        modLocalRuntime("org.ladysnake.cardinal-components-api:cardinal-components-entity:${project.cca_version}") { transitive = false }
+    }
 
     include(modApi("teamreborn:energy:${project.tr_energy_version}")) {
         exclude group: 'net.fabricmc.fabric-api'

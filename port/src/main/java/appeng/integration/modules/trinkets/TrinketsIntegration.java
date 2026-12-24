@@ -23,6 +23,10 @@ public final class TrinketsIntegration {
     private TrinketsIntegration() {
     }
 
+    public static boolean isLoaded() {
+        return LOADED;
+    }
+
     /**
      * All accessory slots of the player, empty ones included, in a fixed order (by slot group, then slot name), so
      * that an index into this list identifies the same slot on the client and the server. The stacks are the live
