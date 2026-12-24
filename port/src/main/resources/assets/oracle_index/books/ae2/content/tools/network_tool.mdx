@@ -1,0 +1,44 @@
+---
+title: Network Tool
+id: ae2:network_tool
+icon: ae2:network_tool
+---
+
+![Network Tool](@ae2:network_tool){width=64}
+
+The Network Tool is a modified [wrench](@ae2:certus_quartz_wrench) that also shows network diagnostic information and can store [upgrade cards](@ae2:basic_card).
+While it retains the wrench's ability to quickly disassemble things and pull [subparts]($ae2-mechanics/cable-subparts)
+off of a cable, it cannot rotate things.
+
+It has 9 slots in which to store [upgrade cards](@ae2:basic_card), and they will be available in any AE2 device UI if the tool
+is anywhere in your inventory.
+
+Right-clicking any part of a network will show a diagnostic info window, similar to right-clicking a [ME Controller](@ae2:controller).
+This window shows
+
+*   The amount of channels in-use on the network
+*   A toggle for the global setting to view energy in AE or E/FE
+*   The amount of [energy]($ae2-mechanics/energy) stored in the network, and the network's maximum energy capacity
+*   The amount of energy entering and being used by the network
+*   A list of all the [devices]($ae2-mechanics/devices) and components on the network
+
+This window is also helpful for figuring out if two different cables or devices are part of the same network when messing around with
+[Subnetworks]($ae2-mechanics/subnetworks).
+
+## Hiding Facades
+
+[Facades](@ae2:facade) will be hidden while holding a network tool in either hand.
+
+You can interact with blocks behind hidden facades without having to remove the facades first.
+
+## Recipe
+
+<CraftingRecipe
+    slots={[
+        'ae2:monitor', 'minecraft:chest', 'ae2:certus_quartz_wrench',
+        'ae2:calculation_processor', '', '',
+        '', '', ''
+    ]}
+    result="ae2:network_tool"
+    count={1}
+/>

@@ -1,0 +1,167 @@
+---
+title: Processor Automation
+icon: ae2:logic_processor
+---
+
+There are many ways of automating [processors](@ae2:logic_processor), and this is one of them.
+
+This general layout can be done with any type of item logistics pipe or conduit or duct or whatever the mod calls it, as
+long as you can filter it.
+
+![The Process FLow Diagram](ae2:diagrams/processor_flow_diagram.png)
+
+Here is detailed how to do it with just AE2, using ["pipe" subnets]($example-setups/pipe-subnet).
+
+Note that since this uses a [ME Pattern Provider](@ae2:pattern_provider), it is meant to integrate into your [autocrafting]($ae2-mechanics/autocrafting)
+setup. If you just want to automate a processors standalone, replace the pattern provider with another barrel, and directly put the ingredients in the upper barrel.
+
+This happens to be backwards-compatible
+with previous AE2 versions, because even if the [Inscriber](@ae2:inscriber)s are sided, the pipe subnets still insert to and
+extract from the correct faces.
+
+## A Lesson In Pattern Encoding
+
+Often, the [pattern](@ae2:blank_pattern) you need to encode **WILL NOT MATCH WHAT YOU SEE IN JEI**, or what JEI outputs when you click the + button.
+In this case, JEI will output 2 separate patterns, one for the printed components and one for the final assembly, and the printed
+components pattern will include a [press](@ae2:silicon_press). This is not what we want, because this is not what the setup will do. We want 1 pattern that
+inputs the raw resources and outputs the completed processor, and since the press is already in the inscriber, we should not put it in the pattern.
+
+---
+
+![](ae2:renders/example-setups_processor-automation_scene1.png){width=283}
+
+- (1) Pattern Provider: In its default configuration, with the relevant processing patterns.
+
+![Logic Pattern](ae2:diagrams/logic_pattern_small.png)
+
+![Calculation Pattern](ae2:diagrams/calculation_pattern_small.png)
+
+![Engineering Pattern](ae2:diagrams/engineering_pattern_small.png)
+
+- (2) Storage Bus #1: In its default configuration.
+- (3) Export Bus #1: Filtered to Silicon, has 2 Acceleration Cards
+
+![Silicon](@ae2:silicon){width=32}
+
+![Acceleration Card](@ae2:speed_card){width=32}
+
+- (4) Export Bus #2: Filtered to Gold Ingot, has 2 Acceleration Cards
+
+![Gold Ingot](@minecraft:gold_ingot){width=32}
+
+![Acceleration Card](@ae2:speed_card){width=32}
+
+- (5) Export Bus #3: Filtered to Certus Quartz Crystal, has 2 Acceleration Cards
+
+![Certus Quartz Crystal](@ae2:certus_quartz_crystal){width=32}
+
+![Acceleration Card](@ae2:speed_card){width=32}
+
+- (6) Export Bus #4: Filtered to Diamond, has 2 Acceleration Cards
+
+![Diamond](@minecraft:diamond){width=32}
+
+![Acceleration Card](@ae2:speed_card){width=32}
+
+- (7) Export Bus #5: Filtered to Redstone Dust, has 2 Acceleration Cards
+
+![Redstone Dust](@minecraft:redstone){width=32}
+
+![Acceleration Card](@ae2:speed_card){width=32}
+
+- (8) Inscriber #1: In its default configuration. Has a Silicon Press and 4 Acceleration Cards
+
+![Inscriber Silicon Press](@ae2:silicon_press){width=32}
+
+![Acceleration Card](@ae2:speed_card){width=32}
+
+- (9) Inscriber #2: In its default configuration. Has a Logic Press and 4 Acceleration Cards
+
+![Inscriber Logic Press](@ae2:logic_processor_press){width=32}
+
+![Acceleration Card](@ae2:speed_card){width=32}
+
+- (10) Inscriber #3: In its default configuration. Has a Calculation Press and 4 Acceleration Cards
+
+![Inscriber Calculation Press](@ae2:calculation_processor_press){width=32}
+
+![Acceleration Card](@ae2:speed_card){width=32}
+
+- (11) Inscriber #4: In its default configuration. Has an Engineering Press and 4 Acceleration Cards
+
+![Inscriber Engineering Press](@ae2:engineering_processor_press){width=32}
+
+![Acceleration Card](@ae2:speed_card){width=32}
+
+- (12) Inscriber #5: In its default configuration. Has 4 Acceleration Cards
+
+![Acceleration Card](@ae2:speed_card){width=32}
+
+- (13) Import Bus #1: In its default configuration, has 2 Acceleration Cards
+
+![Acceleration Card](@ae2:speed_card){width=32}
+
+- (14) Import Bus #2: In its default configuration, has 2 Acceleration Cards
+
+![Acceleration Card](@ae2:speed_card){width=32}
+
+- (15) Import Bus #3: In its default configuration, has 2 Acceleration Cards
+
+![Acceleration Card](@ae2:speed_card){width=32}
+
+- (16) Import Bus #4: In its default configuration, has 2 Acceleration Cards
+
+![Acceleration Card](@ae2:speed_card){width=32}
+
+- (17) Storage Bus #2: In its default configuration.
+- (18) Storage Bus #3: In its default configuration.
+- (19) Import Bus #5: In its default configuration, has 2 Acceleration Cards
+
+![Acceleration Card](@ae2:speed_card){width=32}
+
+- (20) Storage Bus #4: In its default configuration.
+- Quartz Fiber powers all 3 inscribers because inscribers act like cables and thus transmit energy
+- To Main Network
+
+## Configurations
+
+* The [ME Pattern Provider](@ae2:pattern_provider) (1) is in its default configuration, with the relevant [Processing Pattern](@ae2:processing_pattern)s.
+  Note that the patterns go direct from raw resources to the completed processor, and do **NOT** include the [press](@ae2:silicon_press).
+
+  ![Logic Pattern](ae2:diagrams/logic_pattern.png)
+  ![Calculation Pattern](ae2:diagrams/calculation_pattern.png)
+  ![Engineering Pattern](ae2:diagrams/engineering_pattern.png)
+
+* The [ME Storage Bus](@ae2:storage_bus)ses (2, 17, 18, 20) are in their default configurations.
+* The [ME Export Bus](@ae2:export_bus)ses (3-7) are filtered to the relevant ingredient. They have 2 [Acceleration Card](@ae2:speed_card)s.
+    
+
+      ![Silicon](@ae2:silicon){width=32}
+      ![Gold Ingot](@minecraft:gold_ingot){width=32}
+      ![Certus Quartz Crystal](@ae2:certus_quartz_crystal){width=32}
+      ![Diamond](@minecraft:diamond){width=32}
+      ![Redstone Dust](@minecraft:redstone){width=32}
+    
+
+* The [ME Import Bus](@ae2:import_bus)ses (13-16, 19) are in their default configurations. They have 2 [Acceleration Card](@ae2:speed_card)s.
+* The [Inscriber](@ae2:inscriber)s are in their default configurations. They have the relevant [press](@ae2:silicon_press),
+   and 4 [Acceleration Card](@ae2:speed_card)s.
+   
+
+     ![Inscriber Silicon Press](@ae2:silicon_press){width=32}
+     ![Inscriber Logic Press](@ae2:logic_processor_press){width=32}
+     ![Inscriber Calculation Press](@ae2:calculation_processor_press){width=32}
+     ![Inscriber Engineering Press](@ae2:engineering_processor_press){width=32}
+   
+
+## How It Works
+
+1. The [ME Pattern Provider](@ae2:pattern_provider) pushes the ingredients into the barrel.
+2. The first [pipe subnet]($example-setups/pipe-subnet) (orange) pulls the silicon, redstone dust, and the relevant processor's ingredient
+   (Gold Ingot, Certus Quartz Crystal, or Diamond) out of the barrel and puts them in the relevant [Inscriber](@ae2:inscriber).
+3. The first four [Inscriber](@ae2:inscriber)s make the [Printed Silicon](@ae2:printed_silicon), and the [Printed Logic Circuit](@ae2:printed_logic_processor),
+   [Printed Calculation Circuit](@ae2:printed_calculation_processor), or [Printed Engineering Circuit](@ae2:printed_engineering_processor).
+4. The second and third [pipe subnet]($example-setups/pipe-subnet)s (green) take the printed circuits out of the first four [Inscriber](@ae2:inscriber)s
+    and put them in the fifth, final assembly [Inscriber](@ae2:inscriber).
+5. The fifth [Inscriber](@ae2:inscriber) assembles the [processor](@ae2:logic_processor).
+6. The fourth [pipe subnet]($example-setups/pipe-subnet) (purple) puts the prcoessor in the pattern provider, returning it to the main network.

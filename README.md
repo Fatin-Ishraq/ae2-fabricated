@@ -36,7 +36,8 @@ are **alpha**: they pass upstream's automated tests, but haven't had much real-w
 
 - 1.21.1: EMI, REI, Jade and WTHIT.
 - 26.x: JEI, Jade and WTHIT. Like upstream AE2, the 26.x versions have no REI or EMI integration.
-- Not included: The One Probe and Curios (both NeoForge-only), and the in-game guidebook (GuideME is NeoForge-only).
+- Not included: The One Probe and Curios (both NeoForge-only).
+- The in-game guide needs [Oracle Index](https://modrinth.com/mod/oracle-index) 1.4.1 or newer (optional): open it with the guide item or a screen's help button, or hold ALT over an AE2 item's tooltip. The original guide engine, GuideME, is NeoForge-only.
 
 ### Known differences from AE2 on NeoForge
 

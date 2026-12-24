@@ -1,0 +1,62 @@
+---
+title: Throwing-In-Water Automation
+icon: ae2:fluix_crystal
+---
+
+Note that since this uses a [ME Pattern Provider](@ae2:pattern_provider), it is meant to integrate into your [autocrafting]($ae2-mechanics/autocrafting)
+setup.
+
+Some recipes require items to be thrown into water (though a similar setup can be used to throw items other places).
+This can be automated with a [ME Formation Plane](@ae2:formation_plane), [ME Annihilation Plane](@ae2:annihilation_plane), and some supporting
+infrastructure (this is essentially 2 modified [pipe subnets]($example-setups/pipe-subnet)).
+
+This setup is meant to be used in combination with [charger automation]($example-setups/charger-automation) to provide the [Charged Certus Quartz Crystal](@ae2:charged_certus_quartz_crystal)s.
+
+![](ae2:renders/example-setups_throw-in-water-automation_scene1.png){width=241}
+
+- (1) Pattern Provider: In its default configuration, with the relevant processing patterns.
+
+![Fluix Pattern](ae2:diagrams/fluix_pattern_small.png)
+
+![Flawed Budding Pattern](ae2:diagrams/flawed_budding_pattern_small.png)
+
+- (2) Interface: In its default configuration.
+- (3) Formation Plane: Set to drop inputs as items.
+- (4) Annihilation Plane: No GUI to configure.
+- (5) Storage Bus: Filtered to the outputs of the patterns
+
+![Fluix Crystal](@ae2:fluix_crystal){width=32}
+
+![](ae2:renders/example-setups_throw-in-water-automation_blockimage2.png){width=58}
+
+- To Main Network and Charger Automation
+
+![](ae2:renders/example-setups_throw-in-water-automation_scene3.png){width=124}
+
+## Configurations and Patterns
+
+* The [ME Pattern Provider](@ae2:pattern_provider) (1) is in its default configuration, with the relevant [Processing Pattern](@ae2:processing_pattern)s
+  * For [Fluix Crystal](@ae2:fluix_crystal) the default recipe from JEI/REI works fine:
+
+    ![Fluix Pattern](ae2:diagrams/fluix_pattern.png)
+
+  * For [Flawed Budding Certus Quartz](@ae2:flawed_budding_quartz) it's probably best to make it directly from [Certus Quartz Block](@ae2:quartz_block),
+    which avoids issues with the input of one recipe being the output of another, causing the storage bus to not be able to filter:
+
+    ![Flawed Budding Pattern](ae2:diagrams/flawed_budding_pattern.png)
+
+* The [ME Interface](@ae2:interface) (2) is in its default configuration.
+* The [ME Formation Plane](@ae2:formation_plane) (3) is set to drop inputs as items.
+* The [ME Annihilation Plane](@ae2:annihilation_plane) (4) has no GUI and cannot be configured.
+* The [ME Storage Bus](@ae2:storage_bus) (5) is filtered to the outputs of the patterns.
+
+## How It Works
+
+1.  The [ME Pattern Provider](@ae2:pattern_provider) pushes the ingredients into the [ME Interface](@ae2:interface) on its side, on the green subnet
+2.  The interface (being configured to not store anything by default) attempts to push its contents into [network storage]($ae2-mechanics/import-export-storage)
+3.  The only storage on the green subnet is the [ME Formation Plane](@ae2:formation_plane), which drops the items it receives into the water
+4.  The [ME Annihilation Plane](@ae2:annihilation_plane) on the orange subnet attempts to pick up the items that were just dropped, but cannot, because
+    the [ME Storage Bus](@ae2:storage_bus) on top of the pattern provider (the only storage on the orange subnet) is filtered to only accept the results of possible crafts
+5.  The items perform their in-world transformation.
+6.  The annihilation plane can now pick up the items in front of it, as the storage bus is allowed to store them.
+7.  The storage bus stores the resulting items in the pattern provider, returning them to the network.

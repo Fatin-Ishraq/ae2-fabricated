@@ -1,0 +1,23 @@
+{
+  "example-setups-index.mdx": "Example Setups",
+  "simple-certus-farm.mdx": "Simple Certus Farm",
+  "semiauto-certus-farm.mdx": "Semi-Auto Certus Farm",
+  "advanced-certus-farm.mdx": "Advanced Certus Farm",
+  "amethyst-farm.mdx": "Amethyst Farm",
+  "main-network.mdx": "An Example \"Main Network",
+  "regulated-cobble-gen.mdx": "Auto-Regulated Cobblestone Generator",
+  "ore-fortuner.mdx": "Automatic Ore Fortuner",
+  "bucket-emptier.mdx": "Bucket Emptier",
+  "bucket-filler.mdx": "Bucket Filler",
+  "cell-dumper-filler.mdx": "Cell Dumper or Filler",
+  "charger-automation.mdx": "Charger Automation",
+  "furnace-automation.mdx": "Furnace Automation",
+  "interface-autostocking.mdx": "Interface Autostocking",
+  "pipe-subnet.mdx": "Item/Fluid \"Pipe\" Subnet",
+  "level-emitter-autostocking.mdx": "Level Emitter Autostocking",
+  "processor-automation.mdx": "Processor Automation",
+  "recursive-crafting-setup.mdx": "Recursive Crafting",
+  "specialized-local-storage.mdx": "Specialized Local Storage",
+  "throw-in-water-automation.mdx": "Throwing-In-Water Automation",
+  "storage-types.mdx": "Types of Storage and Network Cleanliness"
+}

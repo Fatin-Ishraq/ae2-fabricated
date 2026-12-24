@@ -1,0 +1,38 @@
+---
+title: ME IO Port
+id: ae2:io_port
+icon: ae2:io_port
+---
+
+![](ae2:renders/items-blocks-machines_io_port_blockimage1.png){width=228}
+
+The IO Port allows you to rapidly fill or empty [storage cells](@ae2:item_cell_housing) to or from
+[network storage]($ae2-mechanics/import-export-storage).
+
+It can be rotated with a [Certus Quartz Wrench](@ae2:certus_quartz_wrench).
+
+## Settings
+
+*   The IO Port can be set to move the cell to the output slots when the cell is empty, full, or when the work is done.
+*   If a [Redstone Card](@ae2:redstone_card) is inserted, there will be options for various redstone conditions
+*   In the center of the GUI, there is an arrow to set which direction to transfer items, from the cell to [network storage]($ae2-mechanics/import-export-storage),
+    or from storage to the cell.
+
+## Upgrades
+
+The IO Port supports the following [upgrades](@ae2:basic_card):
+
+*   [Acceleration Card](@ae2:speed_card) increases the amount of stuff moved per operation
+*   [Redstone Card](@ae2:redstone_card) adds redstone control, allowing active on high signal, low signal, or once per pulse
+
+## Recipe
+
+<CraftingRecipe
+    slots={[
+        'minecraft:glass', 'minecraft:glass', 'minecraft:glass',
+        'ae2:drive', 'ae2:fluix_glass_cable', 'ae2:drive',
+        'minecraft:iron_ingot', 'ae2:logic_processor', 'minecraft:iron_ingot'
+    ]}
+    result="ae2:io_port"
+    count={1}
+/>

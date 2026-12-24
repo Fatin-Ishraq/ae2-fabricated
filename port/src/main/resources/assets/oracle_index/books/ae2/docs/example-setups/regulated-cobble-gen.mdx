@@ -1,0 +1,48 @@
+---
+title: Auto-Regulated Cobblestone Generator
+icon: minecraft:cobblestone
+---
+
+Automation of a cobblestone generator is simple, just face an [ME Annihilation Plane](@ae2:annihilation_plane) into a standard vanilla
+manual cobblestone generator. However, doing this will eventually jam your network full of cobblestone, so some regulation
+is desired.
+
+Due to how annihilation planes work (they act like [ME Import Bus](@ae2:import_bus)ses), we cannot simply put a [ME Level Emitter](@ae2:level_emitter)
+facing an [ME Export Bus](@ae2:export_bus) with a [Redstone Card](@ae2:redstone_card) (since you cannot go directly import to export
+with no storage in between). We have to be a bit more roundabout.
+
+[ME Toggle Bus](@ae2:toggle_bus)ses allow you to connect and disconnect parts of your network with redstone signals, but they cause
+the network to reboot whenever they do this. There is a simple workaround: put the toggle bus on a [subnetwork]($ae2-mechanics/subnetworks)
+such that it only reboots the subnet.
+
+We can have a self-contained [ME Annihilation Plane](@ae2:annihilation_plane) and [ME Storage Bus](@ae2:storage_bus) [subnetwork]($ae2-mechanics/subnetworks)
+push into an [ME Interface](@ae2:interface) on the main network. The toggle bus will connect and disconnect the subnet from a
+[Quartz Fiber](@ae2:quartz_fiber), cutting power to the planes.
+
+![](ae2:renders/example-setups_regulated-cobble-gen_scene1.png){width=351}
+
+- (1) Annihilation Planes: No GUI to configure, but can be enchanted with Efficiency and Unbreaking to reduce power draw.
+- (2) Storage Bus: In its default configuration.
+- (3) Toggle Bus: Very important that the toggle bus is on the subnetwork, and not the main network.
+- (4) Level Emitter: Configured with cobblestone and the desired quantity, set to "Emit when levels are below limit".
+- (5) Interface: In its default configuration.
+- To Main Network
+- Waterlogged stairs keep the water from flowing and turning the lava into obsidian.
+
+## Configurations
+
+* The [ME Annihilation Plane](@ae2:annihilation_plane)s (1) Have no GUI to configure, but can be enchanted with Efficiency and Unbreaking to reduce power draw.
+* The [ME Storage Bus](@ae2:storage_bus) (2) is in its default configuration.
+* The [ME Toggle Bus](@ae2:toggle_bus) (3) must be on the subnetwork side of the quartz fiber, not the main network, or the main
+  network will reboot every time it toggles.
+* The [ME Level Emitter](@ae2:level_emitter) (4) is configured with the desired item and quantity, and set to "Emit when levels are below limit".
+* The [ME Interface](@ae2:interface) (5) is in its default configuration.
+
+## How It Works
+
+1. The cobblestone generator makes some cobblestone.
+2. The [ME Annihilation Plane](@ae2:annihilation_plane)s break the cobblestone. 
+3. The [ME Storage Bus](@ae2:storage_bus) stores the cobblestone in the [ME Interface](@ae2:interface), sending it into the main network.
+4. When the amount of cobblestone in the main network exceeds the set amount, the [ME Level Emitter](@ae2:level_emitter) stops
+   sending a signal, turning off the [ME Toggle Bus](@ae2:toggle_bus).
+5. This cuts power to the subnetwork, stopping the annihilation planes from working.

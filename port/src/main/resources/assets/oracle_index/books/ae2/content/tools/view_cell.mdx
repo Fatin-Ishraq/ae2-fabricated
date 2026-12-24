@@ -1,0 +1,37 @@
+---
+title: View Cell
+id: ae2:view_cell
+icon: ae2:view_cell
+---
+
+![View Cell](@ae2:view_cell){width=32}
+
+View Cells are used to filter the display of [terminals](@ae2:terminal). You partition them in a [Cell Workbench](@ae2:cell_workbench).
+
+For example, say you want a terminal to only display a selection of stone building materials. Partition the view cell to those
+materials and place it in a terminal, and only those items will be shown.
+
+View cells are additive, if you have a view cell for oak planks and a view cell for cobblestone, putting both in will show
+both planks and cobblestone.
+
+## Recipe
+
+<CraftingRecipe
+    slots={[
+        'ae2:item_cell_housing', 'ae2:certus_quartz_crystal', '',
+        '', '', '',
+        '', '', ''
+    ]}
+    result="ae2:view_cell"
+    count={1}
+/>
+
+<CraftingRecipe
+    slots={[
+        'ae2:quartz_glass', 'minecraft:redstone', 'ae2:quartz_glass',
+        'minecraft:redstone', 'ae2:certus_quartz_crystal', 'minecraft:redstone',
+        'minecraft:iron_ingot', 'minecraft:iron_ingot', 'minecraft:iron_ingot'
+    ]}
+    result="ae2:view_cell"
+    count={1}
+/>

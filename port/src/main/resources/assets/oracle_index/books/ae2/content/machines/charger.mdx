@@ -1,0 +1,40 @@
+---
+title: Charger
+id: ae2:charger
+icon: ae2:charger
+---
+
+![](ae2:renders/items-blocks-machines_charger_blockimage1.png){width=228}
+
+The Charger provides a way to charge
+supported tools, and [Certus Quartz Crystal](@ae2:certus_quartz_crystal).
+
+Power can be provided via the top or bottom, via either AE2's [cables](@ae2:white_glass_cable), or other mod power cables. It can
+accept either AE2's power (AE) or Forge Energy (FE). Items can be inserted or removed from any side. Only the results can
+be removed, so no need for filters to prevent removing certus crystals instead of charged certus. Can be rotated with a
+[Certus Quartz Wrench](@ae2:certus_quartz_wrench) in order to facilitate automation.
+
+Can be used to create [Charged Certus Quartz Crystal](@ae2:charged_certus_quartz_crystal)
+from [Certus Quartz Crystal](@ae2:certus_quartz_crystal), and [Meteorite Compass](@ae2:meteorite_compass) from **Compass**.
+
+To power it manually, place a [Wooden Crank](@ae2:crank) on the top or bottom and right-click it until the item is charged.
+
+It also acts as the workstation for the [Fluix Researcher]($fluix_researcher).
+
+## Simple Automation
+
+As an example, the rotateability lets you semi-automate chargers like so:
+
+![](ae2:renders/items-blocks-machines_charger_scene2.png){width=49}
+
+## Recipe
+
+<CraftingRecipe
+    slots={[
+        'minecraft:iron_ingot', 'minecraft:copper_ingot', 'minecraft:iron_ingot',
+        'minecraft:iron_ingot', '', '',
+        'minecraft:iron_ingot', 'minecraft:copper_ingot', 'minecraft:iron_ingot'
+    ]}
+    result="ae2:charger"
+    count={1}
+/>

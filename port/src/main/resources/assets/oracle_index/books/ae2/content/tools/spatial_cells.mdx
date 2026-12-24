@@ -1,0 +1,152 @@
+---
+title: Spatial Cells
+id:
+  - ae2:spatial_storage_cell_2
+  - ae2:spatial_storage_cell_16
+  - ae2:spatial_storage_cell_128
+  - ae2:spatial_cell_component_2
+  - ae2:spatial_cell_component_16
+  - ae2:spatial_cell_component_128
+icon: ae2:spatial_storage_cell_128
+---
+
+![2³ Spatial Storage Cell](@ae2:spatial_storage_cell_2){width=64}
+
+    ![16³ Spatial Storage Cell](@ae2:spatial_storage_cell_16){width=64}
+
+    ![128³ Spatial Storage Cell](@ae2:spatial_storage_cell_128){width=64}
+  
+
+Spatial Storage Cells are used to [store physical volumes of space]($ae2-mechanics/spatial-io). 
+They are used in a [Spatial IO Port](@ae2:spatial_io_port).
+
+Unlike [Storage Cells](@ae2:item_cell_housing), spatial cells cannot be reformatted.
+
+Again, **YOU CANNOT RESET, REFORMAT, OR RESIZE A SPATIAL CELL AFTER IT HAS BEEN USED.** Make a new cell if you want to use different dimensions.
+
+## Recipes
+
+  
+
+    
+
+<CraftingRecipe
+    slots={[
+        'ae2:item_cell_housing', 'ae2:spatial_cell_component_2', '',
+        '', '', '',
+        '', '', ''
+    ]}
+    result="ae2:spatial_storage_cell_2"
+    count={1}
+/>
+
+    
+
+<CraftingRecipe
+    slots={[
+        'ae2:item_cell_housing', 'ae2:spatial_cell_component_16', '',
+        '', '', '',
+        '', '', ''
+    ]}
+    result="ae2:spatial_storage_cell_16"
+    count={1}
+/>
+
+    
+
+<CraftingRecipe
+    slots={[
+        'ae2:item_cell_housing', 'ae2:spatial_cell_component_128', '',
+        '', '', '',
+        '', '', ''
+    ]}
+    result="ae2:spatial_storage_cell_128"
+    count={1}
+/>
+
+  
+
+# Housings
+
+Cells can be made with a spatial component and a housing or with the housing recipe around a spatial component:
+
+  
+
+<CraftingRecipe
+    slots={[
+        'ae2:quartz_glass', 'minecraft:redstone', 'ae2:quartz_glass',
+        'minecraft:redstone', 'ae2:spatial_cell_component_2', 'minecraft:redstone',
+        'minecraft:iron_ingot', 'minecraft:iron_ingot', 'minecraft:iron_ingot'
+    ]}
+    result="ae2:spatial_storage_cell_2"
+    count={1}
+/>
+
+  
+
+<CraftingRecipe
+    slots={[
+        'ae2:item_cell_housing', 'ae2:spatial_cell_component_2', '',
+        '', '', '',
+        '', '', ''
+    ]}
+    result="ae2:spatial_storage_cell_2"
+    count={1}
+/>
+
+Housings by themselves are crafted like so:
+
+  
+
+<CraftingRecipe
+    slots={[
+        'ae2:quartz_glass', 'minecraft:redstone', 'ae2:quartz_glass',
+        'minecraft:redstone', '', 'minecraft:redstone',
+        'minecraft:iron_ingot', 'minecraft:copper_ingot', 'minecraft:iron_ingot'
+    ]}
+    result="ae2:item_cell_housing"
+    count={1}
+/>
+
+# Spatial Components
+
+Spatial Components are the core of spatial storage cells. Each tier increases the dimensions of the volume that can be
+stored by factor of 8.
+
+  
+
+    
+
+<CraftingRecipe
+    slots={[
+        'minecraft:glowstone_dust', 'ae2:fluix_pearl', 'minecraft:glowstone_dust',
+        'ae2:fluix_pearl', 'ae2:engineering_processor', 'ae2:fluix_pearl',
+        'minecraft:glowstone_dust', 'ae2:fluix_pearl', 'minecraft:glowstone_dust'
+    ]}
+    result="ae2:spatial_cell_component_2"
+    count={1}
+/>
+
+    
+
+<CraftingRecipe
+    slots={[
+        'minecraft:glowstone_dust', 'ae2:spatial_cell_component_2', 'minecraft:glowstone_dust',
+        'ae2:spatial_cell_component_2', 'ae2:engineering_processor', 'ae2:spatial_cell_component_2',
+        'minecraft:glowstone_dust', 'ae2:spatial_cell_component_2', 'minecraft:glowstone_dust'
+    ]}
+    result="ae2:spatial_cell_component_16"
+    count={1}
+/>
+
+    
+
+<CraftingRecipe
+    slots={[
+        'minecraft:glowstone_dust', 'ae2:spatial_cell_component_16', 'minecraft:glowstone_dust',
+        'ae2:spatial_cell_component_16', 'ae2:engineering_processor', 'ae2:spatial_cell_component_16',
+        'minecraft:glowstone_dust', 'ae2:spatial_cell_component_16', 'minecraft:glowstone_dust'
+    ]}
+    result="ae2:spatial_cell_component_128"
+    count={1}
+/>

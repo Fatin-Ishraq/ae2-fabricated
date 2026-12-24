@@ -1,0 +1,108 @@
+---
+title: Semi-Auto Certus Farm
+icon: ae2:certus_quartz_crystal
+---
+
+Unfortunately, the [simple certus farm]($example-setups/simple-certus-farm) requires a [Flawless Budding Certus Quartz](@ae2:flawless_budding_quartz) to work fully
+automatically. This requires either [Spatial IO]($ae2-mechanics/spatial-io) or building the farm at the [meteorite]($ae2-mechanics/meteorites).
+
+However, AE2 can place and break blocks, so it might just
+be possible to make your farm *replace the budding certus for you*. (You will have to periodically insert some
+[Flawed Budding Certus Quartz](@ae2:flawed_budding_quartz) into the input barrel and extract [Certus Quartz Block](@ae2:quartz_block) from the spent
+buddng certus barrel)
+
+To do this fully automatically, see [Advanced Certus Farm]($example-setups/advanced-certus-farm).
+
+This farm is a bit more complex than the [simple certus farm]($example-setups/simple-certus-farm), because it is actually
+3 separate setups crammmed together.
+
+See [Certus Growth]($ae2-mechanics/certus-growth) for estimated speeds.
+
+**THIS IS A COMPLEX BUILD WITH STUFF HIDDEN BEHIND OTHER STUFF, PAN AROUND TO VIEW IT FROM ALL ANGLES**
+
+![](ae2:renders/example-setups_semiauto-certus-farm_scene1.png){width=395}
+
+- (1) Annihilation Plane #1: No GUI to configure, but can be enchanted with Fortune.
+- (2) Storage Bus #1: Filtered to Certus Quartz Crystal.
+
+![Certus Quartz Crystal](@ae2:certus_quartz_crystal){width=32}
+
+- Cluster Breaker Subnet
+- (3) Annihilation Plane #2: No GUI to configure, but enchanted with Silk Touch.
+- (4) Storage Bus #2: Filtered to Certus Quartz Block.
+
+![](ae2:renders/example-setups_semiauto-certus-farm_blockimage2.png){width=58}
+
+- Certus Block Breaker Subnet
+- (5) Formation Plane: In its default configuration.
+- (6) Import Bus: In its default configuration.
+- Budding Block Placer Subnet
+- (7) Storage Bus #3: Filtered to Certus Quartz Crystal. Has priority set higher than your main storage.
+
+![Certus Quartz Crystal](@ae2:certus_quartz_crystal){width=32}
+
+- Manually insert Flawed Budding Certus Quartz.
+
+![](ae2:renders/example-setups_semiauto-certus-farm_blockimage3.png){width=58}
+
+- Manually extract Certus Quartz Block.
+
+![](ae2:renders/example-setups_semiauto-certus-farm_blockimage4.png){width=58}
+
+- To Main Network
+
+## Configurations
+
+### Cluster Breaker:
+
+* The first [ME Annihilation Plane](@ae2:annihilation_plane) (1) has no GUI and cannot be configured, but can be enchanted with Fortune.
+* The first [ME Storage Bus](@ae2:storage_bus) (2) is filtered to [Certus Quartz Crystal](@ae2:certus_quartz_crystal).
+
+### Certus Block Breaker:
+
+* The second [ME Annihilation Plane](@ae2:annihilation_plane) (3) has no GUI and cannot be configured, but must be enchanted with Silk Touch.
+* The second [ME Storage Bus](@ae2:storage_bus) (4) is filtered to [Certus Quartz Block](@ae2:quartz_block).
+
+### Budding Block Placer:
+
+* The [ME Formation Plane](@ae2:formation_plane) (5) is in its default configuration.
+* The [ME Import Bus](@ae2:import_bus) (6) is in its default configuration.
+
+### On Main Network:
+
+* The third [ME Storage Bus](@ae2:storage_bus) (7) is filtered to [Certus Quartz Crystal](@ae2:certus_quartz_crystal), and has its
+  [priority]($ae2-mechanics/import-export-storage) set higher than your main storage.
+
+## How It Works
+
+### Cluster Breaker:
+
+The cluster breaker subnet works very similarly to the subnet in the [simple certus farm]($example-setups/simple-certus-farm).
+
+1. The [ME Annihilation Plane](@ae2:annihilation_plane) attempts to break what is in front of it, but can only break [Certus Quartz Cluster](@ae2:quartz_cluster)
+   because the only storage on the subnet is the [ME Storage Bus](@ae2:storage_bus), filtered to [Certus Quartz Crystal](@ae2:certus_quartz_crystal).
+2. The [ME Storage Bus](@ae2:storage_bus) stores the certus quartz crystals in the barrel.
+
+### Certus Block Breaker
+
+The certus block breaker subnet serves to break the depleted budding block once it turns into a plain [Certus Quartz Block](@ae2:quartz_block).
+It works similarly to the cluster breaker.
+
+1. The [ME Annihilation Plane](@ae2:annihilation_plane) attempts to break what is in front of it, but can only break [Certus Quartz Block](@ae2:quartz_block)
+   because the only storage on the subnet is the [ME Storage Bus](@ae2:storage_bus), filtered to [Certus Quartz Block](@ae2:quartz_block).
+   The plane needs to have silk touch, so the budding block won't degrade upon being broken, and thus the plane won't break it prematurely.
+2. The [ME Storage Bus](@ae2:storage_bus) stores the certus quartz block in the spent
+   buddng certus barrel, you will have to manually throw it in water with [Charged Certus Quartz Crystal](@ae2:charged_certus_quartz_crystal) to refresh it.
+
+### Budding Block Placer
+
+The budding block placer subnet serves to place a new [Flawed Budding Certus Quartz](@ae2:flawed_budding_quartz) when the breaker subnet breaks the old depleted one.
+
+1. The [ME Import Bus](@ae2:import_bus) Imports a budding block from the input barrel.
+2. The only storage on the subnet is the [ME Formation Plane](@ae2:formation_plane), which places the budding block.
+
+### On the Main Network
+
+* The [ME Storage Bus](@ae2:storage_bus) gives the main network (and also the [Charger Automation]($example-setups/charger-automation)) access to all of the certus quartz crystals in the barrel. It is set to
+  high [priority]($ae2-mechanics/import-export-storage) so that certus quartz crystals are preferentially
+  put back in the barrel instead of in your main storage.

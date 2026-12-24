@@ -1,0 +1,26 @@
+---
+title: Spatial Pylon
+id: ae2:spatial_pylon
+icon: ae2:spatial_pylon
+---
+
+![](ae2:renders/items-blocks-machines_spatial_pylon_blockimage1.png){width=228}
+
+The Spatial Pylon is used in [spatial IO]($ae2-mechanics/spatial-io) to generate the spatial field and define the volume
+to be affected.
+
+Each continuous line of pylons uses 1 [channel]($ae2-mechanics/channels)
+
+Lines of pylons must be at least 2 blocks long to function.
+
+## Recipe
+
+<CraftingRecipe
+    slots={[
+        'ae2:quartz_glass', 'ae2:fluix_glass_cable', 'ae2:quartz_glass',
+        'ae2:fluix_dust', 'ae2:fluix_crystal', 'ae2:fluix_dust',
+        'ae2:quartz_glass', 'ae2:fluix_glass_cable', 'ae2:quartz_glass'
+    ]}
+    result="ae2:spatial_pylon"
+    count={1}
+/>

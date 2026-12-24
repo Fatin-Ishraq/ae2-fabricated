@@ -1,0 +1,37 @@
+---
+title: Quartz Fixtures
+id:
+  - ae2:quartz_fixture
+  - ae2:light_detector
+icon: ae2:quartz_fixture
+---
+
+![](ae2:renders/items-blocks-machines_quartz_fixture_blockimage1.png){width=228}
+
+![](ae2:renders/items-blocks-machines_quartz_fixture_blockimage2.png){width=228}
+
+The charged quartz fixture is a little greeble that emits light.
+
+The light detecting fixture instead emits a redstone signal according to the light level of its block.
+
+## Recipes
+
+<CraftingRecipe
+    slots={[
+        'ae2:charged_certus_quartz_crystal', 'minecraft:iron_ingot', '',
+        '', '', '',
+        '', '', ''
+    ]}
+    result="ae2:quartz_fixture"
+    count={2}
+/>
+
+<CraftingRecipe
+    slots={[
+        'minecraft:quartz', 'ae2:cable_anchor', '',
+        '', '', '',
+        '', '', ''
+    ]}
+    result="ae2:light_detector"
+    count={1}
+/>

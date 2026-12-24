@@ -1,0 +1,24 @@
+---
+title: Spatial IO Port
+id: ae2:spatial_io_port
+icon: ae2:spatial_io_port
+---
+
+![](ae2:renders/items-blocks-machines_spatial_io_port_blockimage1.png){width=228}
+
+The Spatial IO Port is used in [spatial IO]($ae2-mechanics/spatial-io) to hold the [spatial cell](@ae2:spatial_storage_cell_2)
+and control the spatial IO operation.
+
+The cell can be inserted and extracted by any item logistics like hoppers or ae2 busses, if you want to automate it.
+
+## Recipe
+
+<CraftingRecipe
+    slots={[
+        'minecraft:glass', 'minecraft:glass', 'minecraft:glass',
+        'ae2:fluix_glass_cable', 'ae2:io_port', 'ae2:fluix_glass_cable',
+        'minecraft:iron_ingot', 'ae2:engineering_processor', 'minecraft:iron_ingot'
+    ]}
+    result="ae2:spatial_io_port"
+    count={1}
+/>

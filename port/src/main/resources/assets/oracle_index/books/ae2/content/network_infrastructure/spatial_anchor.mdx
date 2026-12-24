@@ -1,0 +1,43 @@
+---
+title: Spatial Anchor
+id: ae2:spatial_anchor
+icon: ae2:spatial_anchor
+---
+
+![](ae2:renders/items-blocks-machines_spatial_anchor_blockimage1.png){width=114}
+
+An AE2 network needs to be chunkloaded for any of its [devices]($ae2-mechanics/devices) to be able to function, and if only some of it is loaded,
+it may not function correctly. The Spatial Anchor solves this problem. It forceloads the chunks that its network occupies.
+A single cable extending across a chunk border is enough to load that new chunk.
+
+It will propagate its "loading" across [quantum bridges](@ae2:quantum_link), but not cross-dimensionally, so if you
+have a quantum bridge to the nether, you need a spatial anchor on the network in your base and on the network in the nether.
+
+By default it will also enable random ticks in its loaded chunks, this can be turned off in the ae2 config.
+
+It can be rotated with a [Certus Quartz Wrench](@ae2:certus_quartz_wrench) if for some reason you want to do that.
+
+## Settings
+
+*   The spatial anchor provides access to the global setting to view energy in AE or E/FE.
+*   An in-world hologram can be displayed showing the chunks being loaded.
+
+## Energy
+
+The spatial anchor will use [energy]($ae2-mechanics/energy) according to this equation:
+
+e = 80 + (x\*(x+1))/2
+
+where x is the number of chunks being loaded
+
+## Recipe
+
+<CraftingRecipe
+    slots={[
+        'ae2:spatial_pylon', 'ae2:spatial_pylon', 'ae2:spatial_pylon',
+        'ae2:fluix_glass_cable', 'ae2:spatial_cell_component_128', 'ae2:fluix_glass_cable',
+        'minecraft:iron_ingot', 'ae2:engineering_processor', 'minecraft:iron_ingot'
+    ]}
+    result="ae2:spatial_anchor"
+    count={1}
+/>

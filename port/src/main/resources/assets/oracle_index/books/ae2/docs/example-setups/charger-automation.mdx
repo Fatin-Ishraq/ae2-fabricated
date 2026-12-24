@@ -1,0 +1,38 @@
+---
+title: Charger Automation
+icon: ae2:charger
+---
+
+Note that since this uses a [ME Pattern Provider](@ae2:pattern_provider), it is meant to integrate into your [autocrafting]($ae2-mechanics/autocrafting)
+setup. If you just want to automate a [Charger](@ae2:charger) standalone, use hoppers and chests and stuff.
+
+Automation of a [Charger](@ae2:charger) is fairly simple. A [ME Pattern Provider](@ae2:pattern_provider) pushes the ingredient into the charger, then a [pipe subnet]($example-setups/pipe-subnet)
+or other item pipe pushes the result back into the provider.
+
+![](ae2:renders/example-setups_charger-automation_scene1.png){width=250}
+
+- (1) Pattern Provider: In its default configuration, with the relevant processing patterns. Also provides the charger with power.
+
+![Charger Pattern](ae2:diagrams/charger_pattern_small.png)
+
+- (2) Import Bus: In its default configuration.
+- (3) Storage Bus: In its default configuration.
+- To Main Network
+
+## Configurations
+
+* The [ME Pattern Provider](@ae2:pattern_provider) (1) is in its default configuration, with the relevant [Processing Pattern](@ae2:processing_pattern)s.
+  It also provides the [Charger](@ae2:charger) with [energy]($ae2-mechanics/energy) because it acts like a [cable](@ae2:white_glass_cable).
+  
+    ![Charger Pattern](ae2:diagrams/charger_pattern.png)
+
+* The [ME Import Bus](@ae2:import_bus) (2) is in its default configuration.
+* The [ME Storage Bus](@ae2:storage_bus) (3) is in its default configuration.
+
+## How It Works
+
+1. The [ME Pattern Provider](@ae2:pattern_provider) pushes the ingredients into the [Charger](@ae2:charger).
+2. The charger does its charging thing.
+3. The [ME Import Bus](@ae2:import_bus) on the green subnet pulls the result out of the charger and attempts to store it in
+   [network storage]($ae2-mechanics/import-export-storage).
+4. The only storage on the green subnet is the [ME Storage Bus](@ae2:storage_bus), which stores the resulting items in the pattern provider, returning them to the main network.

@@ -1,3 +1,4 @@
 {
-  "gui.ae2.fabric.guide_unavailable": "The AE2 guidebook is not available in the unofficial Fabric port yet."
+  "gui.ae2.fabric.guide_unavailable": "Install the Oracle Index mod to read the AE2 guide in game. It is also online at guide.appliedenergistics.org.",
+  "oracle_index.title.ae2": "Applied Energistics 2"
 }

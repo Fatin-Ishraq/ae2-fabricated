@@ -1,0 +1,57 @@
+---
+title: Furnace Automation
+icon: minecraft:furnace
+---
+
+Note that since this uses a [ME Pattern Provider](@ae2:pattern_provider), it is meant to integrate into your [autocrafting]($ae2-mechanics/autocrafting)
+setup. If you just want to automate a furnace standalone, use hoppers and chests and stuff.
+
+Automation of a **Furnace** is a bit more complex than automation of simpler machines like a [charger]($example-setups/charger-automation).
+A furnace requires input from two separate sides, and extraction from a third. The item to be smelted must be pushed in the top face,
+the fuel must be pushed in a side face, and the result must be pulled out the bottom. 
+
+This could be done via a [ME Pattern Provider](@ae2:pattern_provider)
+on the top, an [ME Export Bus](@ae2:export_bus) on the side to constantly push in fuel, and an [ME Import Bus](@ae2:import_bus) on
+the bottom to import the results into the network. However, this uses 3 [channels]($ae2-mechanics/channels).
+
+Here's how you can do it with just 1 channel:
+
+![](ae2:renders/example-setups_furnace-automation_scene1.png){width=250}
+
+- (1) Pattern Provider: The directional variant, via use of a certus quartz wrench, with the relevant processing patterns.
+
+![Iron Pattern](ae2:diagrams/furnace_pattern_small.png)
+
+- (2) Interface: In its default configuration.
+- (3) Storage Bus #1: Filtered to coal.
+
+![Coal](@minecraft:coal){width=32}
+
+- (4) Storage Bus #2: Filtered to blacklist coal, using an inverter card.
+
+![Coal](@minecraft:coal){width=32}
+
+![Inverter Card](@ae2:inverter_card){width=32}
+
+- To Main Network
+
+## Configurations
+
+* The [ME Pattern Provider](@ae2:pattern_provider) (1) is in its default configuration, with the relevant [Processing Pattern](@ae2:processing_pattern)s.
+    It is made directional by using a [Certus Quartz Wrench](@ae2:certus_quartz_wrench) on it.
+
+  ![Iron Pattern](ae2:diagrams/furnace_pattern.png)
+
+* The [ME Interface](@ae2:interface) (2) is in its default configuration.
+* The first [ME Storage Bus](@ae2:storage_bus) (3) is filtered to coal, or whatever fuel you want to use.
+* The second [ME Storage Bus](@ae2:storage_bus) (4) is filtered to blacklist the fuel you're using, using an [Inverter Card](@ae2:inverter_card).
+
+## How It Works
+
+1. The [ME Pattern Provider](@ae2:pattern_provider) pushes the ingredients into the [ME Interface](@ae2:interface).
+   (Actually, as an optimization, it pushes directly through the storage busses as if they were extensions of the provider's faces. The items never actually enter the interface.)
+2. The interface is set to store nothing, so it tries to push the ingredients into [network storage]($ae2-mechanics/import-export-storage).
+3. The only storage on the green subnet is the [ME Storage Bus](@ae2:storage_bus)ses. The bus filtered to coal places the coal in the furnace's fuel slot through the side face.
+    The bus filtered to NOT coal places the items to be smelted in the top slot, through the top face.
+4. The furnace does its furnacey thing
+5. The hopper pulls the results out the furnace's bottom, and places them in the provider's return slots, returning them to the main network.

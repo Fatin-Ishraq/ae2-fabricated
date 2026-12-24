@@ -470,8 +470,11 @@ public class AppEngClient extends AppEngBase {
 
     @Override
     public void openGuideAtAnchor(PageAnchor anchor) {
-        // FABRIC: GuideME (the guidebook engine used by upstream) is NeoForge-only. Until a Fabric guide is
-        // available, tell the player instead of silently doing nothing.
+        // FABRIC: GuideME (the guidebook engine used by upstream) is NeoForge-only. The port ships the guide as an
+        // Oracle Index book instead; without Oracle Index, tell the player instead of silently doing nothing.
+        if (appeng.platform.guide.OracleIndexGuide.open(anchor)) {
+            return;
+        }
         var player = Minecraft.getInstance().player;
         if (player != null) {
             player.displayClientMessage(Component.translatable("gui.ae2.fabric.guide_unavailable"), false);

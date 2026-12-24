@@ -1,0 +1,76 @@
+---
+title: Recursive Crafting
+icon: minecraft:netherite_upgrade_smithing_template
+---
+
+As stated in [autocrafting]($ae2-mechanics/autocrafting), the autocrafting planning algorithm cannot handle recipes where
+the primary output is one of the inputs. For example, it cannot handle cloning **Smithing Template**s.
+
+One solution is use of a [ME Level Emitter](@ae2:level_emitter)'s ability to pretend to be a [pattern](@ae2:blank_pattern).
+
+This will then be used to turn on a little setup that constantly performs the craft. In this case, we will look at a setup
+to clone **Smithing Template**s.
+
+***
+
+![](ae2:renders/example-setups_recursive-crafting-setup_scene1.png){width=266}
+
+- (1) Interface: set to stock the required additional ingredients: diamond and netherrack.
+
+![Diamond](@minecraft:diamond){width=32}
+
+![Netherrack](@minecraft:netherrack){width=32}
+
+- (2) Level Emitter: Configured with "netherite smithing template", set to "Emit Redstone to craft item".
+
+![Smithing Template](@minecraft:netherite_upgrade_smithing_template){width=32}
+
+![Crafting Card](@ae2:crafting_card){width=32}
+
+- (3) Import Bus #1: Filtered to the items the Interface is stocking. Has a Redstone Card. Redstone mode set to "Active with signal".
+
+![Diamond](@minecraft:diamond){width=32}
+
+![Netherrack](@minecraft:netherrack){width=32}
+
+![Redstone Card](@ae2:redstone_card){width=32}
+
+- (4) Storage Bus #1: Set to a higher priority than the other storage bus. VERY IMPORTANT.
+- (5) Molecular Assembler: Has in it the pattern for duplicating a smithing template. It also has one smithing template already inserted into it manually when you first build this.
+
+![Pattern](ae2:diagrams/smithing_template_pattern_small.png)
+
+- (6) Import Bus #2: In its default configuration.
+- (7) Storage Bus #2: Filtered to "netherite smithing template". Set to a lower priority than the other storage bus.
+
+![Smithing Template](@minecraft:netherite_upgrade_smithing_template){width=32}
+
+- To Main Network
+
+## Configurations
+
+* The [ME Interface](@ae2:interface) (1) is set to stock the required additional ingredients: diamond and netherrack.
+* The [ME Level Emitter](@ae2:level_emitter) (2) is configured with "netherite smithing template", and set to "Emit Redstone to craft item".
+* The first [ME Import Bus](@ae2:import_bus) (3) is filtered to the items the Interface is stocking. It has a Redstone Card. The redstone mode is set to "Active with signal".
+* The first [ME Storage Bus](@ae2:storage_bus) (4) is set to a *higher* [priority]($ae2-mechanics/import-export-storage) than the second storage bus.
+* The [Molecular Assembler](@ae2:molecular_assembler) (5) has the pattern for duplicating the smithing template, and one smithing template already inserted manually.
+
+  ![Pattern](ae2:diagrams/smithing_template_pattern.png)
+
+* The second [ME Import Bus](@ae2:import_bus) (6) is in its default configuration.
+* The second [ME Storage Bus](@ae2:storage_bus) (7) is filtered to "netherite smithing template". It has a *lower* [priority]($ae2-mechanics/import-export-storage) than the first storage bus.
+
+## How It Works
+
+1. The [ME Level Emitter](@ae2:level_emitter) pretends to be a [pattern](@ae2:blank_pattern) due to the inserted
+   [Crafting Card](@ae2:crafting_card) and being set to "Emit Redstone to craft item". Thus, "netherite smithing template" shows up in
+   [terminals](@ae2:terminal) as a valid thing to [autocraft]($ae2-mechanics/autocrafting).
+2. When receiving a request to craft that item, either from a player or from the system itself, the level emitter turns on.
+3. The first [ME Import Bus](@ae2:import_bus) is activated by the level emitter, and pulls out the ingredients stocked in the [ME Interface](@ae2:interface).
+4. The only [ME Storage Bus](@ae2:storage_bus) on the network that is able to store those ingredients is the one on the assembler.
+5. The [Molecular Assembler](@ae2:molecular_assembler) receives the ingredients (already having 1 smithing pattern inside), and performs the craft, producing 2 smithing patterns.
+6. The second [ME Import Bus](@ae2:import_bus) extracts 1 smithing pattern.
+7. The first storage bus has a higher priority, so that smithing pattern goes back into the assembler.
+8. The second [ME Import Bus](@ae2:import_bus) extracts 1 smithing pattern.
+9. The assembler cannot receive another smithing pattern, so the second smithing pattern goes to the lower priority storage bus, inserting it into the interface.
+10. The [ME Interface](@ae2:interface), not being set to stock smithing patterns, inserts it into the network.

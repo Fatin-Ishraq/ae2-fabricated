@@ -1,0 +1,35 @@
+---
+title: Cell Workbench
+id: ae2:cell_workbench
+icon: ae2:cell_workbench
+---
+
+![](ae2:renders/items-blocks-machines_cell_workbench_blockimage1.png){width=228}
+
+The Cell Workbench allows you to configure [storage cells](@ae2:item_cell_housing) and [View Cell](@ae2:view_cell)s.
+
+You can add [upgrade cards](@ae2:basic_card) and configure "partitions" to filter what the cell will store.
+
+Items and fluids can be dragged into the slots from JEI/REI even if you don't actually have any of that item.
+
+Right-click with a fluid container (like a bucket or fluid tank) to set that fluid as a filter instead of the bucket or tank item.
+
+## Settings
+
+The cell workbench has a few buttons on the top-left:
+
+*   You can partition a cell based on its existing contents
+*   You can clear the cell's partitioning
+*   The workbench can be set to retain the partition settings when the cell is removed, allowing you to copy settings between cells.
+
+## Recipe
+
+<CraftingRecipe
+    slots={[
+        'minecraft:white_wool', 'ae2:calculation_processor', 'minecraft:white_wool',
+        'minecraft:iron_ingot', 'minecraft:chest', 'minecraft:iron_ingot',
+        'minecraft:iron_ingot', 'minecraft:iron_ingot', 'minecraft:iron_ingot'
+    ]}
+    result="ae2:cell_workbench"
+    count={1}
+/>

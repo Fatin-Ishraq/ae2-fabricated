@@ -1,0 +1,45 @@
+---
+title: Simple Certus Farm
+icon: ae2:certus_quartz_crystal
+---
+
+As mentioned in [Certus Growth]($ae2-mechanics/certus-growth), automation of [Certus Quartz Crystal](@ae2:certus_quartz_crystal)
+harvesting involves [ME Annihilation Plane](@ae2:annihilation_plane)s and [ME Storage Bus](@ae2:storage_bus)ses. 
+[Growth Accelerator](@ae2:growth_accelerator)s are used to massively speed up the growth of certus quartz buds, and then the planes
+break the fully grown [Certus Quartz Cluster](@ae2:quartz_cluster). They are filtered by taking advantage of the suspiciously fortunate trait that non-mature
+certus buds drop [Certus Quartz Dust](@ae2:certus_quartz_dust) instead of dropping nothing.
+
+This farm works fully automatically with [Flawless Budding Certus Quartz](@ae2:flawless_budding_quartz), but with flawed, chipped, and damaged
+budding certus quartz you will have to replace the budding block manually. Or, as described in [Semi-Auto Certus Farm]($example-setups/semiauto-certus-farm)
+and [Advanced Certus Farm]($example-setups/advanced-certus-farm), automatically.
+
+See [Certus Growth]($ae2-mechanics/certus-growth) for estimated speeds.
+
+![](ae2:renders/example-setups_simple-certus-farm_scene1.png){width=337}
+
+- (1) Annihilation Plane: No GUI to configure, but can be enchanted with Fortune.
+- (2) Storage Bus #1: Filtered to Certus Quartz Crystal.
+
+![Certus Quartz Crystal](@ae2:certus_quartz_crystal){width=32}
+
+- (3) Storage Bus #2: Filtered to Certus Quartz Crystal. Has priority set higher than the main storage.
+
+![Certus Quartz Crystal](@ae2:certus_quartz_crystal){width=32}
+
+- To Main Network
+
+## Configurations
+
+* The first [ME Annihilation Plane](@ae2:annihilation_plane) (1) has no GUI and cannot be configured, but can be enchanted with fortune.
+* The first [ME Storage Bus](@ae2:storage_bus) (2) is filtered to [Certus Quartz Crystal](@ae2:certus_quartz_crystal).
+* The second [ME Storage Bus](@ae2:storage_bus) (3) is filtered to [Certus Quartz Crystal](@ae2:certus_quartz_crystal), and has its
+  [priority]($ae2-mechanics/import-export-storage) set higher than the main storage.
+
+## How It Works
+
+1. The [ME Annihilation Plane](@ae2:annihilation_plane) attempts to break what is in front of it, but can only break [Certus Quartz Cluster](@ae2:quartz_cluster)
+   because the only storage on the subnet is the [ME Storage Bus](@ae2:storage_bus), filtered to [Certus Quartz Crystal](@ae2:certus_quartz_crystal).
+4. The first [ME Storage Bus](@ae2:storage_bus) stores the certus quartz crystals in the barrel.
+5. The second [ME Storage Bus](@ae2:storage_bus) gives the main network access to all of the certus quartz crystals in the barrel. It is set to
+   high [priority]($ae2-mechanics/import-export-storage) so that certus quartz crystals are preferentially
+   put back in the barrel instead of in your main storage.

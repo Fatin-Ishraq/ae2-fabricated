@@ -1,0 +1,57 @@
+---
+title: Amethyst Farm
+icon: minecraft:amethyst_shard
+---
+
+While the [Growth Accelerator](@ae2:growth_accelerator) works on amethyst, the usual methods of filtering [certus buds](@ae2:flawless_budding_quartz)
+with an [ME Annihilation Plane](@ae2:annihilation_plane) do not work on amethyst buds. Unlike non-mature certus buds which drop
+[Certus Quartz Dust](@ae2:certus_quartz_dust), non-mature amethyst buds drop nothing, so an annihilation plane will always break them
+because a network can always store "nothing".
+
+The way around this is to enchant the annihilation plane with silk touch. Then the non-mature amethyst buds *do* drop something
+(the various stages of the physical bud blocks), and thus can be filtered.
+
+The **Amethyst Cluster** must then be placed again by a [ME Formation Plane](@ae2:formation_plane), to then be
+re-broken by an [ME Annihilation Plane](@ae2:annihilation_plane) without silk touch, in order to get **Amethyst Shard**s.
+
+Note that due to the directionality of the cluster, there must be a solid block face directly opposite of the formation plane.
+
+![](ae2:renders/example-setups_amethyst-farm_scene1.png){width=337}
+
+- (1) Annihilation Plane #1: No GUI to configure, but enchanted with Silk Touch.
+- (2) Formation Plane: Filtered to Amethyst Cluster.
+
+![Amethyst Cluster](@minecraft:amethyst_cluster){width=32}
+
+- (3) Annihilation Plane #2: No GUI to configure, but can be enchanted with Fortune.
+- (4) Storage Bus #1: Filtered to Amethyst Shard.
+
+![Amethyst Shard](@minecraft:amethyst_shard){width=32}
+
+- (5) Storage Bus #2: Filtered to Amethyst Shard. Has priority set higher than your main storage.
+
+![Amethyst Shard](@minecraft:amethyst_shard){width=32}
+
+- To Main Network
+
+## Configurations
+
+* The first [ME Annihilation Plane](@ae2:annihilation_plane) (1) has no GUI and cannot be configured, but must be enchanted with silk touch.
+* The [ME Formation Plane](@ae2:formation_plane) (2) is filtered to **Amethyst Cluster**.
+* The second [ME Annihilation Plane](@ae2:annihilation_plane) (3) has no GUI and cannot be configured, but can be enchanted with fortune.
+* The first [ME Storage Bus](@ae2:storage_bus) (4) is filtered to **Amethyst Shard**.
+* The second [ME Storage Bus](@ae2:storage_bus) (5) is filtered to **Amethyst Shard**, and has its
+  [priority]($ae2-mechanics/import-export-storage) set higher than your main storage.
+
+## How It Works
+
+1. The first [ME Annihilation Plane](@ae2:annihilation_plane) attempts to break what is in front of it, but can only break **Amethyst Cluster**
+    because the only storage on the subnet is the [ME Formation Plane](@ae2:formation_plane), filtered to amethyst cluster. This only works because
+the plane is enchanted with silk touch, otherwise it would be able to break the non-mature buds because they drop nothing.
+2. The [ME Formation Plane](@ae2:formation_plane) places the cluster on the block opposing it.
+3. The second [ME Annihilation Plane](@ae2:annihilation_plane) breaks the cluster, producing **Amethyst Shard**.
+4. The first [ME Storage Bus](@ae2:storage_bus) stores the shards in the barrel. This technically doesn't need to be filtered because the only
+thing the second annihilation plane should be encountering is fully-grown clusters.
+5. The second [ME Storage Bus](@ae2:storage_bus) gives the main network access to all of the amethyst shards in the barrel. It is set to
+high [priority]($ae2-mechanics/import-export-storage) so that amethyst shards are preferentially
+put back in the barrel instead of in your main storage.

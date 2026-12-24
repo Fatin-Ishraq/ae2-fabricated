@@ -1,0 +1,42 @@
+---
+title: Toggle Bus
+id:
+  - ae2:toggle_bus
+  - ae2:inverted_toggle_bus
+icon: ae2:toggle_bus
+---
+
+![](ae2:renders/items-blocks-machines_toggle_bus_scene1.png){width=196}
+
+A bus which functions similarly to [Fluix ME Glass Cable](@ae2:fluix_glass_cable) or other cables, but it
+allows its connection state to be toggled via redstone. This allows you to cut
+off a section of a [ME Network]($ae2-mechanics/me-network-connections).
+
+When redstone signal supplied the part enables the connection, [ME Inverted Toggle Bus](@ae2:inverted_toggle_bus) provides the reverse
+behavior by disabling the connection instead.
+
+Of note, toggling these may cause the network to reboot and recalculate the connected devices.
+
+They are [cable subparts]($ae2-mechanics/cable-subparts).
+
+## Recipes
+
+<CraftingRecipe
+    slots={[
+        '', 'minecraft:redstone', '',
+        'ae2:fluix_glass_cable', 'minecraft:lever', 'ae2:fluix_glass_cable',
+        '', 'minecraft:redstone', ''
+    ]}
+    result="ae2:toggle_bus"
+    count={1}
+/>
+
+<CraftingRecipe
+    slots={[
+        'ae2:toggle_bus', '', '',
+        '', '', '',
+        '', '', ''
+    ]}
+    result="ae2:inverted_toggle_bus"
+    count={1}
+/>
