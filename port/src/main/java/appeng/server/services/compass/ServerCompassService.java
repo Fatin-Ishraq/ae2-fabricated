@@ -20,7 +20,7 @@ package appeng.server.services.compass;
 
 import java.util.Optional;
 import java.util.concurrent.TimeUnit;
-import java.util.concurrent.atomic.AtomicInteger;
+import java.util.concurrent.atomic.AtomicBoolean;
 
 import com.google.common.cache.CacheBuilder;
 import com.google.common.cache.CacheLoader;
@@ -32,6 +32,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.chunk.ChunkAccess;
+import net.minecraft.world.level.chunk.LevelChunkSection;
 
 import appeng.blockentity.misc.MysteriousCubeBlockEntity;
 import appeng.core.definitions.AEBlocks;
@@ -43,6 +44,10 @@ public final class ServerCompassService {
      */
     private static final int MAX_RANGE = 174;
     private static final int CHUNK_SIZE = 16;
+    /**
+     * Limit for how many outdated compass entries (no cube left in a loaded chunk) one search cleans up.
+     */
+    private static final int MAX_STALE_ENTRIES = 32;
 
     private record Query(ServerLevel level, ChunkPos chunk) {
     }
@@ -66,31 +71,70 @@ public final class ServerCompassService {
 
     @Nullable
     private static BlockPos findClosestMeteoritePos(ServerLevel level, ChunkPos originChunkPos) {
-        var chunkPos = findClosestMeteoriteChunk(level, originChunkPos);
-        if (chunkPos == null) {
-            return null;
-        }
-        var chunk = level.getChunkSource().getChunk(chunkPos.x, chunkPos.z, false);
-        if (chunk == null) {
-            // Do not chunk-load a chunk to check for a precise block position
-            return chunkPos.getMiddleBlockPosition(0);
-        }
+        for (var attempt = 0; attempt < MAX_STALE_ENTRIES; attempt++) {
+            var chunkPos = findClosestMeteoriteChunk(level, originChunkPos);
+            if (chunkPos == null) {
+                return null;
+            }
+            var chunk = level.getChunkSource().getChunk(chunkPos.x, chunkPos.z, false);
+            if (chunk == null) {
+                // Do not chunk-load a chunk to check for a precise block position
+                return chunkPos.getMiddleBlockPosition(0);
+            }
 
-        // Find the closest BE in the chunk. Usually it will only be one.
-        var sourcePos = originChunkPos.getMiddleBlockPosition(0);
-        var closestDistanceSq = Double.MAX_VALUE;
-        BlockPos chosenPos = chunkPos.getMiddleBlockPosition(0);
-        for (var blockEntity : chunk.getBlockEntities().values()) {
-            if (blockEntity instanceof MysteriousCubeBlockEntity) {
-                var bePos = blockEntity.getBlockPos().atY(0);
-                var distSq = sourcePos.distSqr(bePos);
-                if (distSq < closestDistanceSq) {
-                    chosenPos = bePos;
-                    closestDistanceSq = distSq;
+            if (!chunkHasMysteriousCube(chunk)) {
+                // The compass region still lists this chunk, but the cube is no longer there. Rescan the chunk, which
+                // drops the entry, and look for the next meteorite instead of pointing at an empty crater.
+                updateArea(level, chunk);
+                continue;
+            }
+
+            // Find the closest BE in the chunk. Usually it will only be one.
+            var sourcePos = originChunkPos.getMiddleBlockPosition(0);
+            var closestDistanceSq = Double.MAX_VALUE;
+            BlockPos chosenPos = chunkPos.getMiddleBlockPosition(0);
+            for (var blockEntity : chunk.getBlockEntities().values()) {
+                if (blockEntity instanceof MysteriousCubeBlockEntity) {
+                    var bePos = blockEntity.getBlockPos().atY(0);
+                    var distSq = sourcePos.distSqr(bePos);
+                    if (distSq < closestDistanceSq) {
+                        chosenPos = bePos;
+                        closestDistanceSq = distSq;
+                    }
                 }
             }
+            return chosenPos;
         }
-        return chosenPos;
+        return null;
+    }
+
+    private static boolean chunkHasMysteriousCube(ChunkAccess chunk) {
+        for (var section : chunk.getSections()) {
+            if (sectionHasMysteriousCube(section)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    /**
+     * Checks if the section really contains a mysterious cube. The palette of a section can keep entries for blocks
+     * that are no longer there, and mods that replace {@code PalettedContainer.count} (Lithium) report those entries
+     * with a count of 0, so the count has to be checked and not just the presence of the state.
+     */
+    static boolean sectionHasMysteriousCube(LevelChunkSection section) {
+        if (section.hasOnlyAir()) {
+            return false;
+        }
+
+        var desiredState = AEBlocks.MYSTERIOUS_CUBE.block().defaultBlockState();
+        var found = new AtomicBoolean();
+        section.getStates().count((state, count) -> {
+            if (count > 0 && state == desiredState) {
+                found.set(true);
+            }
+        });
+        return found.get();
     }
 
     @Nullable
@@ -186,20 +230,8 @@ public final class ServerCompassService {
         int cz = chunk.getPos().z;
 
         var section = chunk.getSections()[sectionIndex];
-        if (section.hasOnlyAir()) {
-            compassRegion.setHasCompassTarget(cx, cz, sectionIndex, false);
-            return;
-        }
-
-        // Count how many skystone blocks there are
-        var desiredState = AEBlocks.MYSTERIOUS_CUBE.block().defaultBlockState();
-        var blockCount = new AtomicInteger(0);
-        section.getStates().count((state, count) -> {
-            if (state == desiredState) {
-                blockCount.getAndIncrement();
-            }
-        });
-        compassRegion.setHasCompassTarget(cx, cz, sectionIndex, blockCount.get() > 0);
+        // FABRIC: Lithium reports unused palette entries with a count of 0, see sectionHasMysteriousCube
+        compassRegion.setHasCompassTarget(cx, cz, sectionIndex, sectionHasMysteriousCube(section));
     }
 
     private static int dist(int ax, int az, int bx, int bz) {

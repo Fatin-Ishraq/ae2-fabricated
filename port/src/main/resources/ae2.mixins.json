@@ -25,6 +25,7 @@
     "MouseWheelMixin",
     "BlockParticleEffectsMixin",
     "GuiGraphicsMixin",
+    "ItemRendererMixin",
     "WrappedGenericStackTooltipModIdMixin",
     "PickColorMixin",
     "TextureAtlasMixin",

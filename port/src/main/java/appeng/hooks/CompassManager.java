@@ -69,16 +69,15 @@ public final class CompassManager {
 
         var cached = this.requests.get(chunkPos.toLong());
         if (cached != null) {
+            // This may be a confirmed "no meteorite in range" (null), for example after the last nearby mysterious
+            // cube was broken. Don't replace it with older results of other chunks, which may still point there.
             result = cached.closestMeteoritePos();
             var age = now - cached.received();
             request = age > REFRESH_CACHE_AFTER;
         } else {
-            request = true;
-        }
-
-        // Find the closest existing result
-        if (result == null) {
+            // Until the server answers, find the closest existing result
             result = findClosestKnownResult(chunkPos);
+            request = true;
         }
 
         if (request) {

@@ -15,6 +15,7 @@ import org.slf4j.LoggerFactory;
 
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
+import net.minecraft.client.CameraType;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.Screenshot;
@@ -27,6 +28,7 @@ import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.Difficulty;
+import net.minecraft.world.InteractionHand;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.GameRules;
@@ -142,6 +144,9 @@ public class Ae2Playtest implements ClientModInitializer {
         if (step("drive")) {
             drive();
         }
+        if (step("compass")) {
+            compass();
+        }
         for (var plot : PLOTS) {
             if (step("plots") || step(plot)) {
                 plot(plot);
@@ -204,6 +209,45 @@ public class Ae2Playtest implements ClientModInitializer {
         closeScreen();
     }
 
+    /**
+     * Meteorite compasses in both hands and in the hotbar, with a mysterious cube 40 blocks to the north. Every needle
+     * should point at the cube whichever way the player faces, in first and third person.
+     */
+    private static void compass() {
+        onServer(srv -> {
+            var level = srv.overworld();
+            level.setBlockAndUpdate(new BlockPos(0, level.getMinBuildHeight() + 4, -40),
+                    AEBlocks.MYSTERIOUS_CUBE.block().defaultBlockState());
+            var player = player(srv);
+            player.getInventory().setItem(0, AEItems.METEORITE_COMPASS.stack());
+            player.setItemInHand(InteractionHand.OFF_HAND, AEItems.METEORITE_COMPASS.stack());
+            return null;
+        });
+        onClient(mc -> {
+            mc.player.getInventory().selected = 0;
+            return null;
+        });
+        // Minecraft yaw: 180 faces north (towards the cube), 270 east, 0 south, 90 west
+        String[] facings = { "north", "east", "south", "west" };
+        for (int i = 0; i < facings.length; i++) {
+            float yaw = 180 + 90 * i;
+            onServer(srv -> lookFrom(srv, 0.5, 8, 0.5, yaw, 30));
+            waitTicks(i == 0 ? 80 : 30);
+            screenshot("compass_facing_" + facings[i]);
+        }
+        onClient(mc -> {
+            mc.options.setCameraType(CameraType.THIRD_PERSON_BACK);
+            return null;
+        });
+        onServer(srv -> lookFrom(srv, 0.5, 8, 0.5, 270, 30));
+        waitTicks(30);
+        screenshot("compass_third_person_facing_east");
+        onClient(mc -> {
+            mc.options.setCameraType(CameraType.FIRST_PERSON);
+            return null;
+        });
+    }
+
     private static void plot(String plot) {
         var startPos = onServer(srv -> buildPlot(srv, plot));
         waitTicks(100);
@@ -218,7 +262,8 @@ public class Ae2Playtest implements ClientModInitializer {
     }
 
     /**
-     * Steps to run, from {@code -PplaytestSteps=showcase,area_overlay,terminal,drive,plots,<plot id>}. All by default.
+     * Steps to run, from {@code -PplaytestSteps=showcase,area_overlay,terminal,drive,compass,plots,<plot id>}. All by
+     * default.
      */
     private static boolean step(String name) {
         var steps = System.getProperty("ae2.playtest.steps", "").trim();

@@ -128,6 +128,7 @@ not merged blindly; Fabric changes were ported by hand where needed (P2P transac
 | `IEnergyStorage` (FE) | Team Reborn Energy `EnergyStorage` (1 E = 1 FE; `PowerUnit.FE` kept as the name) |
 | `ICapabilityInvalidationListener`, `invalidateCapabilities()` | Not needed (Fabric lookups query providers on every find); the storage bus invalidates on neighbor change |
 | `ModelData` + `IDynamicBakedModel` + `ChunkRenderTypeSet` | Shims; `IDynamicBakedModel.emitBlockQuads` bridges to FRAPI, emitting each render type with a matching blend mode. Block entities expose model data via `RenderDataBlockEntity` |
+| `IBakedModelExtension#applyTransform` (item models that read the pose stack) | `ICameraTransformModel`, called by `ItemRendererMixin` in place of the vanilla item transform; the returned model renders its quads from `emitItemQuads` (NeoForge: `getRenderPasses`) |
 | NeoForge model loaders / `ModelEvent.RegisterAdditional` | Upstream `ModelBakeryMixin` built-in models (unchanged); `ModelLoadingPlugin.addModels` |
 | JSON `render_type` | `InitRenderTypes` (`BlockRenderLayerMap`, list from fabric/1.20.1) |
 | `neoforge_data` per-face light (emissive faces) | `UnlitQuadHooks` + `unlitquad` mixins bake the light into quad lightmaps |
