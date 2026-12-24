@@ -142,6 +142,7 @@ not merged blindly; Fabric changes were ported by hand where needed (P2P transac
 | `onNeighborChange`, `isLadder`, hit/destroy particles, `onCaughtFire`, break speed | `INeighborChangeSensitive`/`IDynamicLadder`/`ICustomBlock*Effect` hooks + mixins; `FireIgnitionMixin`; `BreakSpeedMixin` |
 | `canEntityDestroy` (matrix frame) | `minecraft:wither_immune` / `dragon_immune` block tags |
 | `VillagerTradesEvent`, `raid_hero_gifts` data map | `TradeOfferHelper`; `GiveGiftToHero.GIFTS` (access widener) |
+| Villager name key with the mod id (`entity.minecraft.villager.ae2.fluix_researcher`) | The same key without the mod id, in `assets/ae2fabric/lang` for each translated language |
 | `BuildCreativeModeTabContentsEvent` | `ItemGroupEvents.MODIFY_ENTRIES_ALL`; tabs built with `FabricItemGroup.builder()` |
 | `BlockEvent.BreakEvent` (matter cannon), `LeftClickBlock` (parts) | `PlayerBlockBreakEvents.BEFORE`, `AttackBlockCallback` |
 | NeoForge `FakePlayer`, `ModList`, `ServerLifecycleHooks` | Fabric `FakePlayer`, `FabricLoader`, server reference kept in `AppEngBase` |
