@@ -26,12 +26,6 @@ import appeng.api.stacks.AEItemKey;
 import appeng.client.api.AEKeyRenderer;
 
 public class ItemKeyRenderer implements AEKeyRenderer<AEItemKey, ItemStackRenderState> {
-    private final ItemModelResolver itemModelResolver;
-
-    public ItemKeyRenderer() {
-        itemModelResolver = Minecraft.getInstance().getItemModelResolver();
-    }
-
     @Override
     public void drawInGui(Minecraft minecraft, GuiGraphicsExtractor guiGraphics, int x, int y, AEItemKey stack) {
         var poseStack = guiGraphics.pose();
@@ -56,7 +50,7 @@ public class ItemKeyRenderer implements AEKeyRenderer<AEItemKey, ItemStackRender
 
     @Override
     public void extract(ItemStackRenderState state, AEItemKey what, @Nullable Level level, int seed) {
-        itemModelResolver.updateForTopItem(
+        Minecraft.getInstance().getItemModelResolver().updateForTopItem(
                 state,
                 what.getReadOnlyStack(),
                 ItemDisplayContext.GUI,
