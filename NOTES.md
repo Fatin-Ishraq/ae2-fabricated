@@ -176,6 +176,17 @@ not merged blindly; Fabric changes were ported by hand where needed (P2P transac
   replacement model-builder library.
 - Config GUI (NeoForge's built-in config screen): no Fabric equivalent wired (for example Mod Menu). Edit the TOML files.
 
+### Features taken from newer upstream versions
+The 1.21.1 line of upstream doesn't have these. Paths differ in the 26.x branches (`src/client/java`, `appeng.util.Icon`).
+- Amounts with suffixes in number fields, such as `10k` or `1ki` (upstream #8907).
+- "Suspended" icon and tooltip in the crafting CPU list (#8744). Client and server need the same version, because it
+  adds a field to the CPU list packet.
+- Pattern provider groups use the machine's icon if all adjacent machines share it (#8735).
+- Dark mode (#9110), as the built-in resource pack `ae2:ae2_dark` instead of a setting: upstream's version is built on
+  its new sprite-based GUI. `tools/make_dark_pack.py` recolours the 1.21.1 sheets with upstream's dark colours and
+  icons; re-run it when a GUI image changes. `./gradlew runPlaytest -PplaytestSteps=guis` screenshots many screens in
+  both styles.
+
 ### Behavior differences from upstream (NeoForge-only hooks without a Fabric equivalent)
 - No `PlayerEvent.ItemCraftedEvent` is fired for molecular assembler and crafting terminal crafts.
 - No block-placement protection event when the matter cannon places paint (break checks use

@@ -34,7 +34,6 @@ import java.util.function.Consumer;
 
 import com.google.common.primitives.Longs;
 
-import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
@@ -70,6 +69,7 @@ public class NumberEntryWidget implements ICompositeWidget {
     private static final int UNIT_PADDING = 3;
     private final int errorTextColor;
     private final int normalTextColor;
+    private final int unitTextColor;
 
     private final ConfirmableTextField textField;
     private final DecimalFormat decimalFormat;
@@ -97,6 +97,8 @@ public class NumberEntryWidget implements ICompositeWidget {
     public NumberEntryWidget(ScreenStyle style, NumberEntryType type) {
         this.errorTextColor = style.getColor(PaletteColor.TEXTFIELD_ERROR).toARGB();
         this.normalTextColor = style.getColor(PaletteColor.TEXTFIELD_TEXT).toARGB();
+        // FABRIC: a fixed dark gray upstream, which is not readable with the dark mode resource pack
+        this.unitTextColor = style.getColor(PaletteColor.DEFAULT_TEXT_COLOR).toARGB();
 
         this.type = Objects.requireNonNull(type, "type");
         this.decimalFormat = new DecimalFormat("#.######", new DecimalFormatSymbols());
@@ -466,7 +468,7 @@ public class NumberEntryWidget implements ICompositeWidget {
                     - font.width(type.unit());
             var y = (int) (bounds.getY() + textFieldBounds.getY() + (textFieldBounds.getHeight() - font.lineHeight) / 2f
                     + 1);
-            guiGraphics.drawString(font, type.unit(), x, y, ChatFormatting.DARK_GRAY.getColor(), false);
+            guiGraphics.drawString(font, type.unit(), x, y, unitTextColor, false);
         }
     }
 

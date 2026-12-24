@@ -1,6 +1,9 @@
 package appeng.playtest;
 
 import java.io.File;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
 import java.util.Set;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.function.Function;
@@ -28,22 +31,35 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.Difficulty;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.GameRules;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.LevelSettings;
 import net.minecraft.world.level.WorldDataConfiguration;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.levelgen.WorldOptions;
 import net.minecraft.world.level.levelgen.presets.WorldPresets;
 import net.minecraft.world.phys.Vec3;
 
+import appeng.api.config.Actionable;
+import appeng.api.crafting.PatternDetailsHelper;
+import appeng.api.networking.GridHelper;
+import appeng.api.networking.IGridNode;
+import appeng.api.networking.crafting.CalculationStrategy;
+import appeng.api.networking.crafting.ICraftingSimulationRequester;
+import appeng.api.networking.security.IActionSource;
 import appeng.api.parts.IPartHost;
 import appeng.api.parts.IPartItem;
 import appeng.api.parts.PartHelper;
+import appeng.api.stacks.AEItemKey;
+import appeng.api.stacks.GenericStack;
 import appeng.api.util.AEColor;
 import appeng.api.util.DimensionalBlockPos;
+import appeng.blockentity.crafting.PatternProviderBlockEntity;
 import appeng.blockentity.networking.CableBusBlockEntity;
 import appeng.blockentity.storage.DriveBlockEntity;
 import appeng.blockentity.storage.MEChestBlockEntity;
@@ -54,6 +70,12 @@ import appeng.core.definitions.AEBlocks;
 import appeng.core.definitions.AEItems;
 import appeng.core.definitions.AEParts;
 import appeng.items.parts.FacadeItem;
+import appeng.me.cluster.implementations.CraftingCPUCluster;
+import appeng.me.helpers.BaseActionSource;
+import appeng.menu.MenuOpener;
+import appeng.menu.locator.MenuLocators;
+import appeng.menu.me.crafting.CraftingStatusMenu;
+import appeng.parts.AEBasePart;
 import appeng.parts.reporting.CraftingTerminalPart;
 import appeng.server.testworld.TestWorldGenerator;
 
@@ -142,6 +164,9 @@ public class Ae2Playtest implements ClientModInitializer {
         if (step("drive")) {
             drive();
         }
+        if (step("guis")) {
+            guis();
+        }
         for (var plot : PLOTS) {
             if (step("plots") || step(plot)) {
                 plot(plot);
@@ -204,6 +229,154 @@ public class Ae2Playtest implements ClientModInitializer {
         closeScreen();
     }
 
+    /**
+     * Opens many of AE2's screens, first in the normal light style and then with the built-in dark mode pack.
+     */
+    private static void guis() {
+        // Every block or part gets its own little network, so that channels don't matter
+        Map<String, Object> targets = new LinkedHashMap<>();
+        targets.put("interface", AEBlocks.INTERFACE.block());
+        targets.put("pattern_provider", AEBlocks.PATTERN_PROVIDER.block());
+        targets.put("io_port", AEBlocks.IO_PORT.block());
+        targets.put("inscriber", AEBlocks.INSCRIBER.block());
+        targets.put("cell_workbench", AEBlocks.CELL_WORKBENCH.block());
+        targets.put("condenser", AEBlocks.CONDENSER.block());
+        targets.put("vibration_chamber", AEBlocks.VIBRATION_CHAMBER.block());
+        targets.put("spatial_io_port", AEBlocks.SPATIAL_IO_PORT.block());
+        targets.put("spatial_anchor", AEBlocks.SPATIAL_ANCHOR.block());
+        targets.put("wireless_access_point", AEBlocks.WIRELESS_ACCESS_POINT.block());
+        targets.put("molecular_assembler", AEBlocks.MOLECULAR_ASSEMBLER.block());
+        targets.put("pattern_encoding_terminal", AEParts.PATTERN_ENCODING_TERMINAL.get());
+        targets.put("pattern_access_terminal", AEParts.PATTERN_ACCESS_TERMINAL.get());
+        targets.put("level_emitter", AEParts.LEVEL_EMITTER.get());
+        targets.put("energy_level_emitter", AEParts.ENERGY_LEVEL_EMITTER.get());
+        targets.put("storage_bus", AEParts.STORAGE_BUS.get());
+        targets.put("export_bus", AEParts.EXPORT_BUS.get());
+        targets.put("formation_plane", AEParts.FORMATION_PLANE.get());
+
+        var positions = new LinkedHashMap<String, BlockPos>();
+        onServer(srv -> {
+            var level = srv.overworld();
+            var pos = new BlockPos(0, level.getMinBuildHeight() + 4, 60);
+            for (var target : targets.entrySet()) {
+                level.setBlockAndUpdate(pos.south(2), AEBlocks.CREATIVE_ENERGY_CELL.block().defaultBlockState());
+                PartHelper.setPart(level, pos.south(), null, null, AEParts.GLASS_CABLE.item(AEColor.TRANSPARENT));
+                if (target.getValue() instanceof Block block) {
+                    level.setBlockAndUpdate(pos, block.defaultBlockState());
+                    positions.put(target.getKey(), pos);
+                } else {
+                    PartHelper.setPart(level, pos.south(), Direction.NORTH, null, (IPartItem<?>) target.getValue());
+                    positions.put(target.getKey(), pos.south());
+                }
+                pos = pos.east(3);
+            }
+            return null;
+        });
+        var terminal = onServer(srv -> buildSuspendedCraft(srv,
+                new BlockPos(-8, srv.overworld().getMinBuildHeight() + 4, 60)));
+        waitTicks(60);
+        startSuspendedCraft(terminal);
+
+        for (var style : List.of("light", "dark")) {
+            if (style.equals("dark")) {
+                onClient(mc -> {
+                    if (!mc.getResourcePackRepository().addPack("ae2:ae2_dark")) {
+                        throw new IllegalStateException("No dark mode pack");
+                    }
+                    return mc.reloadResourcePacks();
+                }).join();
+                waitFor(() -> onClient(mc -> mc.getOverlay() == null));
+            }
+            positions.forEach((name, pos) -> {
+                onServer(srv -> lookFrom(srv, pos.getX() + 0.5, 0.1, pos.getZ() - 1.6, 0, 0));
+                waitTicks(10);
+                // Aim at the part on the north side, not at the cable: a level emitter is easy to miss
+                var isPart = targets.get(name) instanceof IPartItem<?>;
+                rightClick(Vec3.atCenterOf(pos).add(0, 0, isPart ? -0.34 : 0));
+                screenshot("gui_" + style + "_" + name);
+                closeScreen();
+            });
+            onServer(srv -> {
+                var player = player(srv);
+                lookFrom(srv, terminal.getX() + 0.5, 0.1, terminal.getZ() - 1.6, 0, 0);
+                return MenuOpener.open(CraftingStatusMenu.TYPE, player,
+                        MenuLocators.forPart((AEBasePart) PartHelper.getPart(srv.overworld(), terminal,
+                                Direction.NORTH)));
+            });
+            waitTicks(40);
+            screenshot("gui_" + style + "_crafting_status_suspended");
+            closeScreen();
+        }
+    }
+
+    /**
+     * A network with a pattern whose result never arrives, so its crafting job stays in the CPU.
+     */
+    private static BlockPos buildSuspendedCraft(MinecraftServer server, BlockPos terminal) {
+        var level = server.overworld();
+        for (int x = 0; x < 4; x++) {
+            PartHelper.setPart(level, terminal.west(x), null, null, AEParts.GLASS_CABLE.item(AEColor.TRANSPARENT));
+        }
+        PartHelper.setPart(level, terminal, Direction.NORTH, null, AEParts.TERMINAL.get());
+        level.setBlockAndUpdate(terminal.south(), AEBlocks.CREATIVE_ENERGY_CELL.block().defaultBlockState());
+        level.setBlockAndUpdate(terminal.west().south(), AEBlocks.CRAFTING_STORAGE_1K.block().defaultBlockState());
+        // A drive doesn't connect to cables at its front
+        level.setBlockAndUpdate(terminal.west(2).south(), AEBlocks.DRIVE.block().defaultBlockState()
+                .setValue(BlockStateProperties.FACING, Direction.SOUTH));
+        ((DriveBlockEntity) level.getBlockEntity(terminal.west(2).south())).getInternalInventory()
+                .setItemDirect(0, AEItems.ITEM_CELL_1K.stack());
+        level.setBlockAndUpdate(terminal.west(3).south(), AEBlocks.PATTERN_PROVIDER.block().defaultBlockState());
+        level.setBlockAndUpdate(terminal.west(3).south(2), Blocks.BARREL.defaultBlockState());
+        ((PatternProviderBlockEntity) level.getBlockEntity(terminal.west(3).south())).getLogic().getPatternInv()
+                .addItems(PatternDetailsHelper.encodeProcessingPattern(
+                        List.of(GenericStack.fromItemStack(new ItemStack(Items.COBBLESTONE))),
+                        List.of(GenericStack.fromItemStack(new ItemStack(Items.DIAMOND)))));
+        return terminal;
+    }
+
+    private static void startSuspendedCraft(BlockPos terminal) {
+        var source = new BaseActionSource();
+        onServer(srv -> craftingNode(srv, terminal).getGrid().getStorageService().getInventory()
+                .insert(AEItemKey.of(Items.COBBLESTONE), 64, Actionable.MODULATE, source));
+        waitTicks(20);
+        // The calculation needs the server to keep ticking, so don't wait for it on the server thread
+        var plan = onServer(srv -> {
+            // Look up the node here: the calculation runs on its own thread, where reading the world blocks the server
+            var node = craftingNode(srv, terminal);
+            var requester = new ICraftingSimulationRequester() {
+                @Override
+                public IActionSource getActionSource() {
+                    return source;
+                }
+
+                @Override
+                public IGridNode getGridNode() {
+                    return node;
+                }
+            };
+            return node.getGrid().getCraftingService().beginCraftingCalculation(
+                    srv.overworld(), requester, AEItemKey.of(Items.DIAMOND), 16,
+                    CalculationStrategy.REPORT_MISSING_ITEMS);
+        });
+        waitFor(plan::isDone);
+        onServer(srv -> {
+            var crafting = craftingNode(srv, terminal).getGrid().getCraftingService();
+            var result = crafting.submitJob(plan.resultNow(), null, null, false, source);
+            if (!result.successful()) {
+                throw new IllegalStateException("Could not start the job: " + result.errorCode() + ", missing "
+                        + plan.resultNow().missingItems().keySet());
+            }
+            for (var cpu : crafting.getCpus()) {
+                ((CraftingCPUCluster) cpu).craftingLogic.setJobSuspended(true);
+            }
+            return null;
+        });
+    }
+
+    private static IGridNode craftingNode(MinecraftServer server, BlockPos terminal) {
+        return GridHelper.getNodeHost(server.overworld(), terminal).getGridNode(null);
+    }
+
     private static void plot(String plot) {
         var startPos = onServer(srv -> buildPlot(srv, plot));
         waitTicks(100);
@@ -218,7 +391,8 @@ public class Ae2Playtest implements ClientModInitializer {
     }
 
     /**
-     * Steps to run, from {@code -PplaytestSteps=showcase,area_overlay,terminal,drive,plots,<plot id>}. All by default.
+     * Steps to run, from {@code -PplaytestSteps=showcase,area_overlay,terminal,drive,guis,plots,<plot id>}. All by
+     * default.
      */
     private static boolean step(String name) {
         var steps = System.getProperty("ae2.playtest.steps", "").trim();
@@ -424,8 +598,12 @@ public class Ae2Playtest implements ClientModInitializer {
      * Turns the client player to face the block and presses the use key, like a player would.
      */
     private static void rightClick(BlockPos pos) {
+        rightClick(Vec3.atCenterOf(pos));
+    }
+
+    private static void rightClick(Vec3 target) {
         onClient(mc -> {
-            mc.player.lookAt(EntityAnchorArgument.Anchor.EYES, Vec3.atCenterOf(pos));
+            mc.player.lookAt(EntityAnchorArgument.Anchor.EYES, target);
             return null;
         });
         waitTicks(5);
