@@ -48,6 +48,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
 import appeng.platform.model.BakedModelWrapper;
 import appeng.platform.model.BakedModels;
+import appeng.platform.model.ICameraTransformModel;
 import appeng.platform.model.IDynamicBakedModel;
 import appeng.platform.model.ModelData;
 import appeng.platform.model.ModelProperty;
@@ -166,12 +167,24 @@ public class MeteoriteCompassBakedModel implements IDynamicBakedModel {
     }
 
     // Model wrapper that allows us to pass a rotation along to the baked model
-    class FixedRotationModel extends BakedModelWrapper<MeteoriteCompassBakedModel> {
+    // FABRIC: ICameraTransformModel gets applyTransform called with the real pose stack (see ItemRendererMixin)
+    class FixedRotationModel extends BakedModelWrapper<MeteoriteCompassBakedModel> implements ICameraTransformModel {
         private final float rotation;
 
         public FixedRotationModel(float rotation) {
             super(MeteoriteCompassBakedModel.this);
             this.rotation = rotation;
+        }
+
+        /**
+         * FABRIC: NeoForge renders the model returned by {@link #applyTransform} through {@link #getRenderPasses}.
+         * Fabric's renderer calls emitItemQuads instead, and the wrapper's default passed that to the unrotated
+         * compass model, so the needle never moved. Render this model's own rotated quads.
+         */
+        @Override
+        public void emitItemQuads(ItemStack stack, java.util.function.Supplier<RandomSource> randomSupplier,
+                net.fabricmc.fabric.api.renderer.v1.render.RenderContext context) {
+            context.bakedModelConsumer().accept(this, null);
         }
 
         @Override
