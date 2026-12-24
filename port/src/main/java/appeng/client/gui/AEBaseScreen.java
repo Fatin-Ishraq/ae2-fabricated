@@ -965,7 +965,8 @@ public abstract class AEBaseScreen<T extends AEBaseMenu> extends AbstractContain
     /**
      * Renders a highlight for the given slot to indicate the mouse is currently hovering over it.
      */
-    protected void renderSlotHighlight(GuiGraphics guiGraphics, Slot slot, int mouseX, int mouseY, float partialTick) {
+    // FABRIC: NeoForge adds this method to the vanilla screen and calls it. Here AbstractContainerScreenMixin does.
+    public void renderSlotHighlight(GuiGraphics guiGraphics, Slot slot, int mouseX, int mouseY, float partialTick) {
         if (!slot.isHighlightable()) {
             return;
         }
