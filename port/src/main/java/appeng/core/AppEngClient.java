@@ -43,6 +43,9 @@ import net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.TooltipComponentCallback;
 import net.fabricmc.fabric.api.client.rendering.v1.WorldRenderEvents;
 import net.fabricmc.fabric.api.event.client.player.ClientPickBlockGatherCallback;
+import net.fabricmc.fabric.api.resource.ResourceManagerHelper;
+import net.fabricmc.fabric.api.resource.ResourcePackActivationType;
+import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.MenuScreens;
@@ -163,6 +166,7 @@ public class AppEngClient extends AppEngBase {
         InitScreens.init(MenuScreens::register);
         InitRenderTypes.init();
         InitItemModelsProperties.init();
+        this.registerDarkModePack();
 
         BlockAttackHook.install();
         RenderBlockOutlineHook.install();
@@ -187,6 +191,17 @@ public class AppEngClient extends AppEngBase {
         });
 
         ClientPickBlockGatherCallback.EVENT.register(this::onPickBlock);
+    }
+
+    /**
+     * FABRIC: The dark mode of AE2 26.4 as a resource pack, off by default. Made by tools/make_dark_pack.py.
+     */
+    private void registerDarkModePack() {
+        ResourceManagerHelper.registerBuiltinResourcePack(
+                AppEng.makeId("ae2_dark"),
+                FabricLoader.getInstance().getModContainer(AppEng.MOD_ID).orElseThrow(),
+                Component.translatable("resourcePack.ae2.dark"),
+                ResourcePackActivationType.NORMAL);
     }
 
     private void registerDimensionSpecialEffects() {

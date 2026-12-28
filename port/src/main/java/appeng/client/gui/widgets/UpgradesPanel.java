@@ -52,6 +52,7 @@ public final class UpgradesPanel implements ICompositeWidget {
 
     private static final Blitter BACKGROUND = Blitter.texture("guis/extra_panels.png", 128, 128);
     private static final Blitter INNER_CORNER = BACKGROUND.copy().src(12, 33, SLOT_SIZE, SLOT_SIZE);
+    private static final Blitter BORDER = BACKGROUND.copy().src(10, 1, 1, 1);
 
     private final List<Slot> slots;
 
@@ -159,10 +160,12 @@ public final class UpgradesPanel implements ICompositeWidget {
             }
         }
         // Added border to match the rest of the GUI style - RID
-        guiGraphics.hLine(slotOriginX - 4, slotOriginX + 11, slotOriginY, 0XFFf2f2f2);
-        guiGraphics.hLine(slotOriginX - 4, slotOriginX + 11, slotOriginY + (SLOT_SIZE * slotCount) - 1, 0XFFf2f2f2);
-        guiGraphics.vLine(slotOriginX - 5, slotOriginY - 1, slotOriginY + (SLOT_SIZE * slotCount), 0XFFf2f2f2);
-        guiGraphics.vLine(slotOriginX + 12, slotOriginY - 1, slotOriginY + (SLOT_SIZE * slotCount), 0XFFf2f2f2);
+        // FABRIC: take the color from the panel's own border instead of a fixed one, for the dark mode resource pack
+        int height = SLOT_SIZE * slotCount;
+        BORDER.dest(slotOriginX - 4, slotOriginY, 16, 1).blit(guiGraphics);
+        BORDER.dest(slotOriginX - 4, slotOriginY + height - 1, 16, 1).blit(guiGraphics);
+        BORDER.dest(slotOriginX - 5, slotOriginY, 1, height).blit(guiGraphics);
+        BORDER.dest(slotOriginX + 12, slotOriginY, 1, height).blit(guiGraphics);
     }
 
     @Override

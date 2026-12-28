@@ -1,3 +1,5 @@
 {
-  "gui.ae2.fabric.guide_unavailable": "The AE2 guidebook is not available in the unofficial Fabric port yet."
+  "gui.ae2.fabric.guide_unavailable": "The AE2 guidebook is not available in the unofficial Fabric port yet.",
+  "resourcePack.ae2.dark": "AE2 Dark Mode",
+  "resourcePack.ae2.dark.description": "Dark AE2 screens"
 }
