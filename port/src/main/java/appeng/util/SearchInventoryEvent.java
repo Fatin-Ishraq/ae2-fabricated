@@ -9,6 +9,8 @@ import net.fabricmc.fabric.api.event.EventFactory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 
+import appeng.integration.modules.trinkets.TrinketsIntegration;
+
 /**
  * Event fired when AE2 is looking for ItemStacks in a player inventory. By default, AE2 only looks at the 36 usual
  * slots of the player inventory, use this event to make AE2 consider more stacks. AE2 will check after the event if
@@ -28,8 +30,9 @@ public class SearchInventoryEvent {
 
     static {
         EVENT.register((stacks, player) -> stacks.addAll(player.getInventory().items));
-        // FABRIC: Upstream also adds the Curios inventory here. Curios does not exist on Fabric; an equivalent for
-        // Trinkets/Accessories is not ported yet.
+        // FABRIC: Upstream also adds the Curios inventory here. Curios does not exist on Fabric; use the Trinkets
+        // accessory slots instead.
+        EVENT.register((stacks, player) -> stacks.addAll(TrinketsIntegration.getSlots(player)));
     }
 
     public static List<ItemStack> getItems(Player player) {

@@ -15,6 +15,7 @@ import org.slf4j.LoggerFactory;
 
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
+import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.Screenshot;
@@ -142,6 +143,9 @@ public class Ae2Playtest implements ClientModInitializer {
         if (step("drive")) {
             drive();
         }
+        if (step("trinkets") && FabricLoader.getInstance().isModLoaded("trinkets")) {
+            TrinketsPlaytest.run();
+        }
         for (var plot : PLOTS) {
             if (step("plots") || step(plot)) {
                 plot(plot);
@@ -218,7 +222,8 @@ public class Ae2Playtest implements ClientModInitializer {
     }
 
     /**
-     * Steps to run, from {@code -PplaytestSteps=showcase,area_overlay,terminal,drive,plots,<plot id>}. All by default.
+     * Steps to run, from {@code -PplaytestSteps=showcase,area_overlay,terminal,drive,trinkets,plots,<plot id>}. All by
+     * default. The Trinkets step also needs {@code -PwithTrinkets}.
      */
     private static boolean step(String name) {
         var steps = System.getProperty("ae2.playtest.steps", "").trim();
@@ -436,7 +441,7 @@ public class Ae2Playtest implements ClientModInitializer {
         waitTicks(40);
     }
 
-    private static void closeScreen() {
+    static void closeScreen() {
         onClient(mc -> {
             if (mc.player != null && mc.screen != null) {
                 mc.player.closeContainer();
@@ -454,7 +459,7 @@ public class Ae2Playtest implements ClientModInitializer {
         });
     }
 
-    private static void screenshot(String name) {
+    static void screenshot(String name) {
         var fileName = String.format("%04d_%s.png", screenshotIndex++, name);
         onClient(mc -> {
             Screenshot.grab(new File(mc.gameDirectory.getAbsolutePath()), fileName, mc.getMainRenderTarget(),
@@ -464,11 +469,11 @@ public class Ae2Playtest implements ClientModInitializer {
         waitTicks(2);
     }
 
-    private static ServerPlayer player(MinecraftServer server) {
+    static ServerPlayer player(MinecraftServer server) {
         return server.getPlayerList().getPlayers().getFirst();
     }
 
-    private static void waitTicks(int ticks) {
+    static void waitTicks(int ticks) {
         int target = TICKS.get() + ticks;
         waitFor(() -> TICKS.get() >= target);
     }
@@ -487,12 +492,12 @@ public class Ae2Playtest implements ClientModInitializer {
         }
     }
 
-    private static <T> T onClient(Function<Minecraft, T> action) {
+    static <T> T onClient(Function<Minecraft, T> action) {
         var mc = Minecraft.getInstance();
         return mc.submit(() -> action.apply(mc)).join();
     }
 
-    private static <T> T onServer(Function<MinecraftServer, T> action) {
+    static <T> T onServer(Function<MinecraftServer, T> action) {
         var server = onClient(Minecraft::getSingleplayerServer);
         return server.submit(() -> action.apply(server)).join();
     }

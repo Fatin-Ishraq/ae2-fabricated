@@ -34,7 +34,8 @@ are **alpha**: they pass upstream's automated tests, but haven't had much real-w
 
 ### Integrations
 
-- 1.21.1: EMI, REI, Jade and WTHIT.
+- 1.21.1: EMI, REI, Jade, WTHIT and Trinkets (wireless terminals and portable cells fit the belt slot, or Scout's
+  pouch slots, and work with their hotkeys there).
 - 26.x: JEI, Jade and WTHIT. Like upstream AE2, the 26.x versions have no REI or EMI integration.
 - Not included: The One Probe and Curios (both NeoForge-only), and the in-game guidebook (GuideME is NeoForge-only).
 

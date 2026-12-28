@@ -9,15 +9,19 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.BlockHitResult;
 
+import appeng.integration.modules.trinkets.TrinketsIntegration;
 
 /**
  * Implements {@link ItemMenuHostLocator} for items equipped in curios slots.
  */
 record CuriosItemLocator(int curioSlot, @Nullable BlockHitResult hitResult) implements ItemMenuHostLocator {
     public ItemStack locateItem(Player player) {
-        // FABRIC: Curios is NeoForge-only. Until a Fabric accessory mod (Trinkets/Accessories) is integrated,
-        // curio slots never contain anything.
-        return ItemStack.EMPTY;
+        // FABRIC: Curios is NeoForge-only; the slot index points into the Trinkets accessory slots instead.
+        var slots = TrinketsIntegration.getSlots(player);
+        if (curioSlot < 0 || curioSlot >= slots.size()) {
+            return ItemStack.EMPTY;
+        }
+        return slots.get(curioSlot);
     }
 
     public void writeToPacket(FriendlyByteBuf buf) {
