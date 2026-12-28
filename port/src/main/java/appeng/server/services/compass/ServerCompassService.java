@@ -18,7 +18,9 @@
 
 package appeng.server.services.compass;
 
+import java.util.Map;
 import java.util.Optional;
+import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicInteger;
 
@@ -44,24 +46,38 @@ public final class ServerCompassService {
     private static final int MAX_RANGE = 174;
     private static final int CHUNK_SIZE = 16;
 
-    private record Query(ServerLevel level, ChunkPos chunk) {
+    // We use this basic cache to prevent client-side spamming, although the client can request arbitrary
+    // chunk positions and range, if malicious. Caches are per level and removed when the level unloads.
+    // This map is concurrent since invalidation can happen from worldgen threads.
+    private static final Map<ServerLevel, LoadingCache<ChunkPos, Optional<BlockPos>>> CLOSEST_METEORITE_CACHE = new ConcurrentHashMap<>();
+
+    private static LoadingCache<ChunkPos, Optional<BlockPos>> createCache(ServerLevel level) {
+        return CacheBuilder.newBuilder()
+                .maximumSize(100)
+                .expireAfterWrite(5, TimeUnit.SECONDS)
+                .build(CacheLoader.from(chunkPos -> Optional.ofNullable(findClosestMeteoritePos(level, chunkPos))));
     }
 
-    // We use this basic cache to prevent client-side spamming, although the client can request arbitrary
-    // chunk positions and range, if malicious.
-    private static final LoadingCache<Query, Optional<BlockPos>> CLOSEST_METEORITE_CACHE = CacheBuilder.newBuilder()
-            .maximumSize(100)
-            .weakKeys()
-            .expireAfterWrite(5, TimeUnit.SECONDS)
-            .build(new CacheLoader<>() {
-                @Override
-                public Optional<BlockPos> load(ServerCompassService.Query query) {
-                    return Optional.ofNullable(findClosestMeteoritePos(query.level, query.chunk));
-                }
-            });
-
     public static Optional<BlockPos> getClosestMeteorite(ServerLevel level, ChunkPos chunkPos) {
-        return CLOSEST_METEORITE_CACHE.getUnchecked(new Query(level, chunkPos));
+        return CLOSEST_METEORITE_CACHE.computeIfAbsent(level, ServerCompassService::createCache)
+                .getUnchecked(chunkPos);
+    }
+
+    /**
+     * A change in one chunk can affect the result of searches originating in any chunk within range, so we invalidate
+     * all cached searches for the level.
+     */
+    private static void invalidateCache(ServerLevel level) {
+        // Do not create a cache here, since this may be called from worldgen threads
+        var cache = CLOSEST_METEORITE_CACHE.get(level);
+        if (cache != null) {
+            cache.invalidateAll();
+        }
+    }
+
+    // FABRIC: called from ServerWorldEvents.UNLOAD instead of NeoForge's LevelEvent.Unload
+    public static void onLevelUnload(ServerLevel level) {
+        CLOSEST_METEORITE_CACHE.remove(level);
     }
 
     @Nullable
@@ -95,12 +111,11 @@ public final class ServerCompassService {
 
     @Nullable
     private static ChunkPos findClosestMeteoriteChunk(ServerLevel level, ChunkPos chunkPos) {
-        var cr = CompassRegion.get(level, chunkPos);
         var cx = chunkPos.x;
         var cz = chunkPos.z;
 
         // Am I standing on it?
-        if (cr.hasCompassTarget(cx, cz)) {
+        if (CompassRegion.hasCompassTarget(level, cx, cz)) {
             return chunkPos;
         }
 
@@ -116,7 +131,7 @@ public final class ServerCompassService {
             int chosen_z = cz;
 
             for (int z = minZ; z <= maxZ; z++) {
-                if (cr.hasCompassTarget(minX, z)) {
+                if (CompassRegion.hasCompassTarget(level, minX, z)) {
                     final int closeness = dist(cx, cz, minX, z);
                     if (closeness < closest) {
                         closest = closeness;
@@ -125,7 +140,7 @@ public final class ServerCompassService {
                     }
                 }
 
-                if (cr.hasCompassTarget(maxX, z)) {
+                if (CompassRegion.hasCompassTarget(level, maxX, z)) {
                     final int closeness = dist(cx, cz, maxX, z);
                     if (closeness < closest) {
                         closest = closeness;
@@ -136,7 +151,7 @@ public final class ServerCompassService {
             }
 
             for (int x = minX + 1; x < maxX; x++) {
-                if (cr.hasCompassTarget(x, minZ)) {
+                if (CompassRegion.hasCompassTarget(level, x, minZ)) {
                     final int closeness = dist(cx, cz, x, minZ);
                     if (closeness < closest) {
                         closest = closeness;
@@ -145,7 +160,7 @@ public final class ServerCompassService {
                     }
                 }
 
-                if (cr.hasCompassTarget(x, maxZ)) {
+                if (CompassRegion.hasCompassTarget(level, x, maxZ)) {
                     final int closeness = dist(cx, cz, x, maxZ);
                     if (closeness < closest) {
                         closest = closeness;
@@ -170,6 +185,7 @@ public final class ServerCompassService {
         for (var i = 0; i < level.getSectionsCount(); i++) {
             updateArea(compassRegion, chunk, i);
         }
+        invalidateCache(level);
     }
 
     /**
@@ -179,6 +195,7 @@ public final class ServerCompassService {
         ChunkAccess chunk = level.getChunk(pos);
         var compassRegion = CompassRegion.get(level, chunk.getPos());
         updateArea(compassRegion, chunk, level.getSectionIndex(pos.getY()));
+        invalidateCache(level);
     }
 
     private static void updateArea(CompassRegion compassRegion, ChunkAccess chunk, int sectionIndex) {

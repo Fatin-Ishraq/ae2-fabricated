@@ -181,7 +181,13 @@ public final class TransformLogic {
         return ret;
     }
 
-    static {
+    /**
+     * FABRIC: Upstream registers onServerStarted, onReloadServerResources and onClientRecipesUpdated on the NeoForge
+     * event bus in AppEngBase (they were never registered before 19.2.20, so the cache was never invalidated). Fabric
+     * has no RecipesUpdatedEvent; the client cache is cleared when tags are loaded, which happens with every recipe
+     * sync.
+     */
+    public static void registerEvents() {
         ServerLifecycleEvents.SERVER_STARTED.register(server -> clearCache());
         ServerLifecycleEvents.END_DATA_PACK_RELOAD.register((server, resourceManager, success) -> {
             if (success)

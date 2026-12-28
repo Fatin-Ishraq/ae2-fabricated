@@ -30,7 +30,6 @@ public final class ClientCommands {
             var src = context.getSource();
             var toggle = !AEConfig.instance().isShowDebugGuiOverlays();
             AEConfig.instance().setShowDebugGuiOverlays(toggle);
-            AEConfig.instance().save();
             src.sendFeedback(Component.literal("GUI Overlays: " + toggle));
             return 0;
         }));

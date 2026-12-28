@@ -171,8 +171,8 @@ public final class AEFluidKey extends AEKey {
 
     @Override
     public boolean hasComponents() {
-        // Mirrors upstream, which returns stack.getComponents().isEmpty() here
-        return variant.getComponents().isEmpty();
+        // FABRIC: upstream checks the FluidStack's component patch; FluidVariant.getComponents() is that patch
+        return !variant.getComponents().isEmpty();
     }
 
     /**
