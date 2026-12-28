@@ -27,6 +27,8 @@ import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.Difficulty;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.npc.Villager;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.GameRules;
@@ -53,6 +55,7 @@ import appeng.core.AppEng;
 import appeng.core.definitions.AEBlocks;
 import appeng.core.definitions.AEItems;
 import appeng.core.definitions.AEParts;
+import appeng.init.InitVillager;
 import appeng.items.parts.FacadeItem;
 import appeng.parts.reporting.CraftingTerminalPart;
 import appeng.server.testworld.TestWorldGenerator;
@@ -142,6 +145,9 @@ public class Ae2Playtest implements ClientModInitializer {
         if (step("drive")) {
             drive();
         }
+        if (step("villager")) {
+            villagerName();
+        }
         for (var plot : PLOTS) {
             if (step("plots") || step(plot)) {
                 plot(plot);
@@ -193,6 +199,20 @@ public class Ae2Playtest implements ClientModInitializer {
     }
 
     /**
+     * The name shown above the trades of AE2's villager. Its translation key differs between Fabric and NeoForge.
+     */
+    private static void villagerName() {
+        var name = onClient(mc -> {
+            var villager = new Villager(EntityType.VILLAGER, mc.level);
+            villager.setVillagerData(villager.getVillagerData().setProfession(InitVillager.PROFESSION));
+            return villager.getDisplayName().getString();
+        });
+        if (!name.equals("Fluix Researcher")) {
+            throw new IllegalStateException("The Fluix Researcher is called " + name);
+        }
+    }
+
+    /**
      * The drive on top of the controller (upstream 1.21.1 has no drive test plot).
      */
     private static void drive() {
@@ -218,7 +238,8 @@ public class Ae2Playtest implements ClientModInitializer {
     }
 
     /**
-     * Steps to run, from {@code -PplaytestSteps=showcase,area_overlay,terminal,drive,plots,<plot id>}. All by default.
+     * Steps to run, from {@code -PplaytestSteps=showcase,area_overlay,terminal,drive,villager,plots,<plot id>}. All by
+     * default.
      */
     private static boolean step(String name) {
         var steps = System.getProperty("ae2.playtest.steps", "").trim();
