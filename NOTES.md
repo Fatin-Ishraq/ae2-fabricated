@@ -176,6 +176,12 @@ not merged blindly; Fabric changes were ported by hand where needed (P2P transac
   replacement model-builder library.
 - Config GUI (NeoForge's built-in config screen): no Fabric equivalent wired (for example Mod Menu). Edit the TOML files.
 
+### Fixes on top of upstream
+- **Spatial storage with C2ME:** entities stored in a spatial cell did not come back. `SpatialStorageHelper` expects
+  `permanentStorage.flush()` to load the entity chunks, but C2ME loads them through the chunk source's task queue. It
+  now runs that queue until they are loaded (10 seconds at most). Upstream's `spatial_entity_storage` game test fails
+  with C2ME installed without this.
+
 ### Behavior differences from upstream (NeoForge-only hooks without a Fabric equivalent)
 - No `PlayerEvent.ItemCraftedEvent` is fired for molecular assembler and crafting terminal crafts.
 - No block-placement protection event when the matter cannon places paint (break checks use
